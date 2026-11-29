@@ -199,7 +199,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   }
   function hideError(){errBox.hidden=true;errBlocked.hidden=true;}
 
-  /* Branch area: saved bar («فرعي: X تغيير» + PIN only) or the edit row. */
+  /* Branch area: saved bar («صيدلية: X تغيير» + PIN only) or the edit row. */
   function branchInputHTML(val){
     return '<div class="l-field"><label for="branch">رقم الفرع</label><div class="l-ctl">'
       +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
@@ -208,8 +208,13 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   }
   function drawBranch(){
     var b=getBranch();
-    if(b&&!editing){
-      branchArea.innerHTML='<div class="l-mine"><span>فرعي:</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">تغيير</button></div>'
+    var saved=loadPin();
+    /* Both saved: the form opens PRE-FILLED (branch editable, PIN masked,
+       remember-me checked) and WAITS for «دخول للتطبيق» — no auto-submit.
+       Branch saved but PIN not saved: the «صيدلية: X تغيير» bar + PIN only. */
+    var prefilled=!!(b&&saved&&saved.b===b);
+    if(b&&!editing&&!prefilled){
+      branchArea.innerHTML='<div class="l-mine"><span>صيدلية:</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">تغيير</button></div>'
         +'<input id="branch" type="hidden" value="'+b+'">';
       document.getElementById('change-branch').onclick=function(){clearPin();editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
     }else{
@@ -220,7 +225,12 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
           +'</div><button class="l-save" id="save-branch" type="button">حفظ</button></div></div>'
         :branchInputHTML(b);
       var inp=document.getElementById('branch');
-      inp.oninput=function(){var v=digits(inp.value).slice(0,6);if(inp.value!==v)inp.value=v;};
+      inp.oninput=function(){
+        var v=digits(inp.value).slice(0,6);if(inp.value!==v)inp.value=v;
+        /* Branch edited: a stale PIN from the old branch must never be
+           submitted for the new one — clear the PIN field + saved PIN. */
+        if(prefilled&&v!==b){pin.value='';clearPin();prefilled=false;}
+      };
       inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(editing){document.getElementById('save-branch').click();}else{pin.focus();}}};
       var save=document.getElementById('save-branch');
       if(save)save.onclick=function(){
@@ -263,28 +273,28 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     window.location.replace(url);
   });
 
-  /* Auto-login: saved branch + saved PIN -> straight to the Gateway,
-     showing the loading spinner. The PIN is never put in the form. */
-  function tryAutoLogin(){
-    var saved=loadPin(),b=getBranch();
-    if(!saved||!b||saved.b!==b)return;
-    loading=true;btn.disabled=true;pin.disabled=true;
-    var bi=document.getElementById('branch');if(bi)bi.disabled=true;
-    btn.innerHTML='<span class="spin"></span><span>جارٍ التحقق…</span>';
-    var url=GATEWAY+'?branch='+encodeURIComponent(b)+'&pin='+encodeURIComponent(saved.p)
-      +'&dev='+encodeURIComponent(getDeviceId())+'&plat='+encodeURIComponent(platform());
-    setTimeout(function(){window.location.replace(url);},150);
-  }
+  /* No auto-submit: a saved branch + saved PIN only pre-fills the form —
+     the user presses «دخول للتطبيق» himself (see the init block below). */
 
   /* Gate + ?err= handling. The error never clears the entered branch.
      A ?err= redirect means the PIN was rejected, so the saved PIN is
-     cleared — otherwise it would auto-submit the wrong PIN forever. */
+     cleared — otherwise it would be pre-filled again for re-submit. */
   var params=new URLSearchParams(location.search);
   var errCode=params.get('err');
   if(inApp){
     card.hidden=false;drawBranch();
     if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
-    else tryAutoLogin();
+    else{
+      /* Saved branch + saved PIN: pre-fill the form (branch editable, PIN
+         masked, remember-me checked) and WAIT — the user presses
+         «دخول للتطبيق» himself. No auto-submit, no spinner on open. */
+      var saved=loadPin(),b=getBranch();
+      if(saved&&b&&saved.b===b){
+        pin.value=saved.p;
+        var rem=document.getElementById('remember-pin');
+        if(rem)rem.checked=true;
+      }
+    }
   }else{
     blocked.hidden=false;
     if(errCode){clearPin();errBlocked.innerHTML=errText(errCode)+'<small>?err='+errCode+'</small>';errBlocked.hidden=false;}
