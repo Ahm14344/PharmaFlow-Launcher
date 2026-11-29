@@ -6,9 +6,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
-*{box-sizing:border-box}html{min-height:100%;background:#042d64}body{margin:0;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background:radial-gradient(ellipse 75% 40% at 3% 1%,rgba(33,240,247,.78),transparent 72%),radial-gradient(ellipse 85% 60% at 95% 58%,rgba(0,160,233,.44),transparent 74%),radial-gradient(ellipse 80% 50% at 30% 85%,rgba(0,105,214,.54),transparent 80%),linear-gradient(145deg,#075eac 0%,#06427e 33%,#031a4a 65%,#032657 100%);text-align:center}
+/* ===== Skin: logo-derived (palette sampled from the real PF icon) =====
+   Tile blues #01123D / #0355A4, leaf green #02E89B, cyan #17CDCB,
+   letters near-white #C3F3F3. Background = the OLD Launcher blue kept
+   verbatim (user decision 29/11): linear-gradient(145deg,#075eac,#06427e,
+   #031a4a,#032657) + cyan radial glows. Emerald owns actions only. */
+:root{color-scheme:dark;font-family:'Cairo',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:#042d64}
+body{margin:0;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background:radial-gradient(ellipse 75% 40% at 3% 1%,rgba(33,240,247,.78),transparent 72%),radial-gradient(ellipse 85% 60% at 95% 58%,rgba(0,160,233,.44),transparent 74%),radial-gradient(ellipse 80% 50% at 30% 85%,rgba(0,105,214,.54),transparent 80%),linear-gradient(145deg,#075eac 0%,#06427e 33%,#031a4a 65%,#032657 100%);text-align:center}
 body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
 body:before{background:radial-gradient(ellipse 105% 25% at 100% 33%,rgba(31,224,246,.30),transparent 72%),radial-gradient(ellipse 100% 30% at 0 70%,rgba(19,205,255,.3),transparent 75%);clip-path:polygon(0 20%,100% 0,100% 100%,0 90%)}
 body:after{background:linear-gradient(125deg,transparent 30%,rgba(68,241,255,.13) 45%,transparent 58%);transform:skewY(-14deg)}
@@ -16,16 +25,53 @@ main{width:min(82vw,550px);padding:clamp(32px,6vh,64px) clamp(18px,5vw,52px);mar
 .logo{width:clamp(128px,28vw,206px);height:auto;aspect-ratio:1;border-radius:24%;filter:drop-shadow(0 7px 15px rgba(0,13,56,.4))}
 h1{font-size:clamp(34px,7vw,56px);letter-spacing:-1.6px;margin:17px 0 2px;font-weight:800;text-shadow:0 2px 8px rgba(0,15,46,.25)}
 .subtitle{font-size:clamp(19px,3.7vw,29px);color:#d7eaf9;margin:8px 0 30px}
-.open{display:block;width:100%;max-width:390px;margin:0 auto;padding:17px 16px;border-radius:28px;background:linear-gradient(110deg,#38efdd,#54e4db);border:1px solid #b8fff9;box-shadow:0 0 22px rgba(44,247,232,.28),inset 0 2px 0 rgba(255,255,255,.33);color:#002c54;font-size:clamp(19px,4vw,27px);font-weight:800;text-decoration:none;transition:transform .15s}
-.open:active{transform:scale(.98)}.open:focus-visible{outline:3px solid #fff;outline-offset:4px}
 footer{position:absolute;bottom:0;left:0;right:0;padding:18px 10px max(24px,env(safe-area-inset-bottom));color:#e0eefa;font-size:clamp(10px,1.9vw,13px);line-height:1.7;text-align:center;background:transparent}
 footer .copyright{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}footer .year{color:#47e7f1;font-weight:700}footer .version{border:1px solid rgba(202,235,255,.35);border-radius:99px;padding:0 12px;white-space:nowrap;font-size:11px}footer .credit{font-size:clamp(10px,1.8vw,12px);letter-spacing:.15px;color:#c1dcf0}
 @media(max-height:720px){main{margin-top:12px;margin-bottom:110px;padding-top:20px;padding-bottom:24px}.logo{width:110px}.subtitle{margin-bottom:17px}}
 @media(max-height:520px){body{justify-content:flex-start}main{margin-bottom:25px}footer{position:static;margin-top:auto}}
-@media(prefers-reduced-motion:reduce){.open{transition:none}}
-.branch{margin:14px auto 0;max-width:390px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(14px,3.2vw,17px);color:#d7eaf9}
-.branch input{width:120px;padding:9px 10px;border-radius:14px;border:1px solid rgba(161,246,255,.7);background:rgba(0,30,70,.35);color:#fff;font:inherit;text-align:center}
-.branch button{border:0;background:none;color:#47e7f1;font:inherit;font-weight:700;cursor:pointer;padding:8px 4px;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.shake{animation:none}}
+
+/* ===== Login card (logo-derived glass, tile blues) ===== */
+.l-card{width:100%;max-width:390px;margin:0 auto;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(137,237,253,.55);border-radius:24px;padding:22px 18px 18px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
+.l-field{margin-top:14px}
+.l-field:first-child{margin-top:0}
+.l-field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px;color:#c3f3f3}
+.l-ctl{position:relative}
+.l-ctl svg.ic{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;width:20px;height:20px;color:#17cdcb;pointer-events:none}
+.l-field input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:19px;font-weight:800;padding:0 14px;padding-inline-start:46px;text-align:left;direction:ltr;outline:none}
+.l-field input::placeholder{color:rgba(195,243,243,.45);font-weight:700}
+.l-field input:focus{border-color:#02e89b;box-shadow:0 0 0 3px rgba(2,232,155,.3)}
+.l-eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:10px;width:36px;height:36px;border:none;border-radius:10px;background:transparent;color:#89edfd;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.l-eye svg{width:20px;height:20px}
+.l-eye:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
+/* Saved-branch bar */
+.l-mine{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(137,237,253,.45);border-radius:12px;padding:11px 12px;font-size:15px;font-weight:700;color:#fff}
+.l-mine b{font-size:19px;direction:ltr}
+.l-change{margin-inline-start:auto;background:rgba(255,255,255,.94);color:#0355a4;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;flex:none}
+.l-change:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
+.l-editrow{display:flex;gap:8px}
+.l-editrow .l-ctl{flex:1}
+.l-save{flex:none;height:52px;border:none;border-radius:14px;padding:0 16px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(140,252,195,.6)}
+.l-save:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
+/* Button: leaf hue deepened to the tile's depth, WHITE text (5.48-7.68:1 AA),
+   bright leaf #02E89B as top highlight + focus ring, white login icon. */
+.btn{width:100%;height:56px;margin-top:20px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98);box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 4px 12px rgba(4,120,87,.4)}
+.btn:focus-visible{outline:3px solid #02e89b;outline-offset:3px}
+.btn:disabled{cursor:wait;filter:none}
+.btn svg.arr{width:22px;height:22px;flex:none;transform:scaleX(-1)}
+.btn .spin{width:22px;height:22px;flex:none;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Error: red inside the card, branch kept, PIN cleared */
+.l-err{background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.8;text-align:center;margin-bottom:14px}
+.l-err small{display:block;font-size:12px;font-weight:700;color:#dc2626;margin-top:2px;direction:ltr}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+/* Blocked notice (normal browser: no form at all) */
+.l-note{background:rgba(255,255,255,.10);border:1px solid rgba(137,237,253,.45);border-radius:14px;padding:20px 14px;line-height:2;font-size:15.5px;font-weight:800;text-align:center;color:#fff}
+.l-note svg{width:34px;height:34px;color:#17cdcb;display:block;margin:0 auto 6px}
+.l-note small{display:block;font-size:13px;font-weight:700;color:#dbeafe;margin-top:6px}
 html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior:none;touch-action:pan-y pinch-zoom;position:relative}body:before,body:after{left:0;right:0;width:100%;max-width:100vw}
 
 /* iPhone layout hotfix: preserve the full card inside the visual viewport. */
@@ -42,38 +88,174 @@ main{box-sizing:border-box;flex:0 1 auto;min-width:0;width:100%;max-width:430px;
 h1{min-width:0;max-width:100%;font-size:clamp(29px,8.25vw,44px);line-height:1.16;
   letter-spacing:-.9px;margin:18px 0 6px;overflow-wrap:anywhere}
 .subtitle{font-size:clamp(17px,4.4vw,23px);margin:6px 0 24px}
-.open{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:56px;
-  max-width:100%;padding:13px 12px;border-radius:22px;font-size:clamp(17px,4.8vw,24px)}
-.branch{max-width:100%;min-width:0;margin-top:16px;flex-wrap:wrap;gap:8px;
-  font-size:clamp(13px,3.7vw,17px)}
-.branch input{min-width:0;max-width:42vw;font-size:16px}
 footer{position:fixed;inset-inline:0;bottom:0;width:100%;max-width:100%;
-  padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 13px);font-size:11px}
+  padding:8px 10px calc(env(safe-area-inset-bottom,0px) + 13px);font-size:11px}
 footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
+/* ===== Install boxes (footer): one rounded box per platform, logo LEFT of the
+   word (LTR reading order, like App Store / Google Play badges). Tabler
+   brand-apple / brand-android inline SVGs, logo-derived palette. ===== */
+.l-install{display:flex;justify-content:center;gap:12px;margin-bottom:8px}
+.l-inst{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(137,237,253,.45);color:#fff;text-decoration:none;line-height:1}
+.l-inst svg{width:20px;height:20px;flex:none;color:#17cdcb}
+.l-inst span{font-size:14px;font-weight:800;letter-spacing:.2px}
+.l-inst:hover{border-color:#02e89b}
+.l-inst:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 @media(max-width:360px){body{padding-inline:12px}main{padding-inline:16px}
   .logo{width:112px}h1{font-size:29px}.subtitle{margin-bottom:20px}}
 @media(max-height:700px){body{justify-content:flex-start}main{margin-top:16px}}
 @media(max-height:540px){body{padding-bottom:28px}footer{position:static;margin-top:20px;padding-bottom:12px}}
 </style></head>
-<body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1><p class="subtitle">بوابة الصيدليات</p><a class="open" href="https://script.google.com/a/al-dawaa.com.sa/macros/s/AKfycbyKt6LKHXfzdvJyXFZ7en4c9NxR4-HowD5ijzvpF62GEu6s5wSSFHGrPdOnLQfBej3FSQ/exec" id="open-app">فتح التطبيق &#8250;</a><div class="branch" id="branch-box"></div></main>
-<footer lang="en" dir="ltr"><div class="copyright"><span>© <span class="year" id="year"></span> PharmaFlow. All Rights Reserved.</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
+<body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1><p class="subtitle">بوابة الصيدليات</p>
+<noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق</div></noscript>
+<div class="l-card" id="login-card" hidden>
+  <form id="login-form" novalidate>
+    <div class="l-err" id="err" role="alert" hidden></div>
+    <div id="branch-area"></div>
+    <div class="l-field"><label for="pin">الرمز السري (PIN)</label><div class="l-ctl">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••" aria-label="الرمز السري">
+      <button class="l-eye" id="eye" type="button" aria-label="إظهار الرمز السري" aria-pressed="false"><svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+    </div></div>
+    <button class="btn" id="submit-btn" type="submit"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="submit-label">الدخول للتطبيق</span></button>
+  </form>
+</div>
+<div class="l-card" id="blocked-card" hidden>
+  <div class="l-err" id="err-blocked" role="alert" hidden></div>
+  <div class="l-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون<small>افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي</small></div>
+</div>
+</main>
+<footer lang="en" dir="ltr"><div class="l-install"><a class="l-inst" href="install/index.html" aria-label="Install on iPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg><span>iPhone</span></a><a class="l-inst" href="https://drive.google.com/file/d/1bXA0yo6c70H8s7-tvFGBeGLCEtwG0d9C/view?usp=drivesdk" aria-label="Download the Android app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg><span>Android</span></a></div><div class="copyright"><span>© <span class="year" id="year"></span> PharmaFlow. All Rights Reserved.</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(d=>{if(typeof d.version==='string'&&/^\d+\.\d+\.\d+$/.test(d.version)){const el=document.getElementById('version');el.textContent='v'+d.version;el.hidden=false}}).catch(()=>{});
 
-/* The branch is remembered here (first-party, persistent) and passed to the portal as ?b=. */
+/* ===== Unified login (Launcher only — the Portal stays visually unchanged) ===== */
 (function(){
-  var KEY='pf_launcher_branch_v1',a=document.getElementById('open-app'),box=document.getElementById('branch-box'),base=a.getAttribute('href');
-  function get(){try{return (localStorage.getItem(KEY)||'').replace(/[^0-9]/g,'');}catch(e){return '';}}
-  function set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch(e){}}
-  function draw(edit){
-    var b=get();a.href=b?base+'?b='+encodeURIComponent(b):base;
-    if(b&&!edit){box.innerHTML='<span>فرعي: <b>'+b+'</b></span><button type="button">تغيير</button>';box.querySelector('button').onclick=function(){draw(true);};return;}
-    box.innerHTML='<input inputmode="numeric" maxlength="6" placeholder="رقم الفرع" value="'+b+'" aria-label="رقم الفرع"><button type="button">حفظ</button>';
-    var i=box.querySelector('input');i.setAttribute('lang','en');i.setAttribute('dir','ltr');i.setAttribute('pattern','[0-9]*');i.oninput=function(){var v=i.value.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660;}).replace(/[\u06F0-\u06F9]/g,function(c){return c.charCodeAt(0)-0x6F0;}).replace(/[^0-9]/g,'').slice(0,6);if(i.value!==v)i.value=v;};box.querySelector('button').onclick=function(){var v=i.value.replace(/[^0-9]/g,'');if(/^\d{3,6}$/.test(v)){set(v);draw(false);}else i.focus();};
-    i.onkeydown=function(e){if(e.key==='Enter')box.querySelector('button').click();};
+  var BRANCH_KEY='pf_launcher_branch_v1', DEV_KEY='pf_launcher_dev_v1';
+  var GATEWAY='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec';
+  var ERR_MSGS={
+    pin_wrong:'الرمز السري (PIN) غير صحيح — تحقق وحاول مرة أخرى',
+    pin_missing:'أدخل الرمز السري (PIN) ثم حاول مرة أخرى',
+    branch_invalid:'رقم الفرع غير صحيح — تحقق وحاول مرة أخرى',
+    session_expired:'انتهت الجلسة — أدخل الرمز السري مرة أخرى',
+    forbidden:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',
+    server_error:'تعذّر التحقق الآن — حاول مرة أخرى بعد قليل'
+  };
+  var card=document.getElementById('login-card'), blocked=document.getElementById('blocked-card'),
+      form=document.getElementById('login-form'), errBox=document.getElementById('err'),
+      errBlocked=document.getElementById('err-blocked'), branchArea=document.getElementById('branch-area'),
+      pin=document.getElementById('pin'), eye=document.getElementById('eye'),
+      btn=document.getElementById('submit-btn'), btnLabel=document.getElementById('submit-label'),
+      loading=false, editing=false;
+
+  /* Browser gate: the form shows ONLY in iPhone standalone (profile) or
+     Android WebView (APK). Any ordinary browser gets the notice only. */
+  var ua=navigator.userAgent||'';
+  var isStandalone=window.navigator.standalone===true;
+  var isAndroid=/Android/i.test(ua);
+  var isWebView=isAndroid&&(/\bwv\b/i.test(ua)||!/Chrome\/\d/i.test(ua));
+  var inApp=isStandalone||isWebView;
+
+  function digits(v){return (v||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x660);}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x6F0);}).replace(/[^0-9]/g,'');}
+  function getBranch(){try{return digits(localStorage.getItem(BRANCH_KEY)||'');}catch(e){return '';}}
+  function setBranch(v){try{if(v)localStorage.setItem(BRANCH_KEY,v);else localStorage.removeItem(BRANCH_KEY);}catch(e){}}
+  function errText(code){return ERR_MSGS[code]||'تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى';}
+
+  /* Stable device fingerprint (first-party, persistent, one per device). */
+  function getDeviceId(){
+    try{
+      var v=localStorage.getItem(DEV_KEY);
+      if(!v){
+        var a=new Uint8Array(16),hex='';
+        if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);for(var i=0;i<a.length;i++)hex+=('0'+a[i].toString(16)).slice(-2);}
+        else{for(var j=0;j<16;j++)hex+=('0'+Math.floor(Math.random()*256).toString(16)).slice(-2);}
+        v='pf-'+hex;localStorage.setItem(DEV_KEY,v);
+      }
+      return v;
+    }catch(e){return 'pf-web';}
   }
-  draw(false);
+  function platform(){return isStandalone?'iPhone Profile':(isWebView?'Android APK':'Web');}
+
+  function showError(code,box){
+    var el=box||errBox;
+    el.innerHTML=errText(code)+(code?'<small>?err='+code+'</small>':'');
+    el.hidden=false;
+    card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  }
+  function hideError(){errBox.hidden=true;errBlocked.hidden=true;}
+
+  /* Branch area: saved bar («فرعي: X تغيير» + PIN only) or the edit row. */
+  function branchInputHTML(val){
+    return '<div class="l-field"><label for="branch">رقم الفرع</label><div class="l-ctl">'
+      +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
+      +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="1205" value="'+val+'" aria-label="رقم الفرع">'
+      +'</div></div>';
+  }
+  function drawBranch(){
+    var b=getBranch();
+    if(b&&!editing){
+      branchArea.innerHTML='<div class="l-mine"><span>فرعي:</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">تغيير</button></div>'
+        +'<input id="branch" type="hidden" value="'+b+'">';
+      document.getElementById('change-branch').onclick=function(){editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
+    }else{
+      branchArea.innerHTML=editing
+        ?'<div class="l-field"><label for="branch">رقم الفرع</label><div class="l-editrow"><div class="l-ctl">'
+          +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
+          +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="1205" value="'+b+'" aria-label="رقم الفرع">'
+          +'</div><button class="l-save" id="save-branch" type="button">حفظ</button></div></div>'
+        :branchInputHTML(b);
+      var inp=document.getElementById('branch');
+      inp.oninput=function(){var v=digits(inp.value).slice(0,6);if(inp.value!==v)inp.value=v;};
+      inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(editing){document.getElementById('save-branch').click();}else{pin.focus();}}};
+      var save=document.getElementById('save-branch');
+      if(save)save.onclick=function(){
+        var v=digits(inp.value);
+        if(/^\d{3,6}$/.test(v)){setBranch(v);editing=false;hideError();drawBranch();pin.focus();}
+        else{showError('branch_invalid');inp.focus();}
+      };
+    }
+  }
+
+  /* PIN show/hide eye toggle. */
+  eye.onclick=function(){
+    var show=pin.type==='password';
+    pin.type=show?'text':'password';
+    eye.setAttribute('aria-pressed',String(show));
+    eye.setAttribute('aria-label',show?'إخفاء الرمز السري':'إظهار الرمز السري');
+    document.getElementById('eye-open').style.display=show?'none':'';
+    document.getElementById('eye-off').style.display=show?'':'none';
+    pin.focus();
+  };
+  pin.addEventListener('input',function(){pin.value=digits(pin.value).slice(0,12);});
+  /* Android keyboard: keep the focused field reachable above the keyboard. */
+  pin.addEventListener('focus',function(){setTimeout(function(){pin.scrollIntoView({block:'center',behavior:'smooth'});},300);});
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(loading)return;
+    var b=digits((document.getElementById('branch')||{}).value||'');
+    var p=digits(pin.value);
+    if(!/^\d{3,6}$/.test(b)){showError('branch_invalid');return;}
+    if(!p){showError('pin_missing');pin.focus();return;}
+    setBranch(b);
+    loading=true;btn.disabled=true;pin.disabled=true;
+    var bi=document.getElementById('branch');if(bi)bi.disabled=true;
+    btn.innerHTML='<span class="spin"></span><span>جارٍ التحقق…</span>';
+    var url=GATEWAY+'?branch='+encodeURIComponent(b)+'&pin='+encodeURIComponent(p)
+      +'&dev='+encodeURIComponent(getDeviceId())+'&plat='+encodeURIComponent(platform());
+    window.location.replace(url);
+  });
+
+  /* Gate + ?err= handling. The error never clears the entered branch. */
+  var params=new URLSearchParams(location.search);
+  var errCode=params.get('err');
+  if(inApp){
+    card.hidden=false;drawBranch();
+    if(errCode){showError(errCode);pin.value='';pin.focus();}
+  }else{
+    blocked.hidden=false;
+    if(errCode){errBlocked.innerHTML=errText(errCode)+'<small>?err='+errCode+'</small>';errBlocked.hidden=false;}
+  }
 })();
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
