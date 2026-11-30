@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#031a4a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#12549E">
 <title>تثبيت PharmaFlow على iPhone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,14 +12,22 @@
 :root{color-scheme:dark;font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100dvh;min-height:100svh;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(180deg,#093368 0%,#12549E 100%);text-align:center}
-main{width:min(100%,430px);padding:26px 22px 20px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* ===== iOS viewport fix (30/11, user spec 15:32) — seamless bg + edge-to-edge =====
+   Gradient as SEPARATE properties (never the `background:` shorthand).
+   `body` is the full-100dvh fixed container (position:fixed; inset:0) so it
+   extends completely behind env(safe-area-inset-bottom). RISKS (Gemini):
+   background-attachment:fixed is buggy in iOS Safari/WKWebView; html
+   carries the same gradient as the fallback canvas paint. */
+html{margin:0;padding:0;width:100%;min-height:100%;overflow-y:auto;background-color:#12549E;background-image:linear-gradient(180deg,#093368 0%,#12549E 100%);background-attachment:fixed;background-repeat:no-repeat;background-size:cover}
+body{margin:0;position:fixed;inset:0;min-height:100dvh;padding:24px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background-color:#12549E;background-image:linear-gradient(180deg,#093368 0%,#12549E 100%);background-attachment:fixed;background-repeat:no-repeat;background-size:cover;text-align:center;overflow-y:auto;overscroll-behavior:none;box-sizing:border-box}
+main{width:min(100%,430px);padding:26px 22px 20px;background-image:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 .logo{width:84px;height:84px;border-radius:23%;display:block;margin:0 auto 12px}
 h1{font-size:26px;margin:0 0 4px;color:#fff}
 .sub{font-size:15px;line-height:1.7;color:#c3f3f3;margin:0 0 14px}
 .details{font-size:12.5px;font-weight:700;color:#89edfd;background:rgba(255,255,255,.08);border:1px solid rgba(137,237,253,.35);border-radius:99px;padding:7px 14px;margin:0 0 18px;line-height:1.6}
 .details b{color:#fff}
-a.install,button.install{display:block;width:100%;height:56px;line-height:56px;border-radius:14px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-size:18px;font-weight:800;text-decoration:none;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);cursor:pointer;font-family:inherit;padding:0}
+a.install,button.install{display:block;width:100%;height:56px;line-height:56px;border-radius:14px;background-image:linear-gradient(135deg,#065f46,#047857);color:#fff;font-size:18px;font-weight:800;text-decoration:none;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);cursor:pointer;font-family:inherit;padding:0}
 a.install:hover,button.install:hover{filter:brightness(1.08)}
 button.install{-webkit-appearance:none;appearance:none}
 ol{text-align:right;line-height:2;padding-inline-start:24px;margin:20px 0 0;font-size:15px;color:#e0eefa}
@@ -35,11 +43,11 @@ a.install.dl-active,button.install.dl-active{position:relative;display:flex;alig
 a.install.dl-active:hover,button.install.dl-active:hover{filter:none}
 .battery{position:relative;flex:1;display:flex;gap:4px;align-items:center;min-width:0}
 .bar{flex:1;min-width:0;height:40px;border-radius:6px;background:#E2E8F0}
-.bar.on{background:linear-gradient(180deg,#34D399 0%,#10B981 55%,#059669 100%);animation:bar-pop .3s ease}
+.bar.on{background-image:linear-gradient(180deg,#34D399 0%,#10B981 55%,#059669 100%);animation:bar-pop .3s ease}
 @keyframes bar-pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
 .batt-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid rgba(9,51,104,.18);box-shadow:0 2px 8px rgba(3,26,74,.25);border-radius:99px;padding:4px 12px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:#093368;line-height:1.2;white-space:nowrap}
 .batt-cap{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:6px;height:22px;background:#BFDBFE;border-radius:3px}
-.batt-cap.lit{background:linear-gradient(180deg,#34D399,#059669)}
+.batt-cap.lit{background-image:linear-gradient(180deg,#34D399,#059669)}
 .dl-caption{font-size:13px;font-weight:700;color:#fff;margin-top:10px;min-height:20px}
 .dl-done{margin-top:12px;background:rgba(2,232,155,.14);border:1px solid #02e89b;color:#8cfcc3;border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:800;line-height:1.7}
 .dl-reset{display:block;margin:8px auto 0;background:none;border:0;color:#c3f3f3;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 8px}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#064a83"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://script.google.com"><link rel="dns-prefetch" href="https://script.googleusercontent.com"><meta name="apple-mobile-web-app-title" content="PharmaFlow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#12549E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://script.google.com"><link rel="dns-prefetch" href="https://script.googleusercontent.com"><meta name="apple-mobile-web-app-title" content="PharmaFlow">
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
@@ -17,9 +17,9 @@
    (visual-matching 30/11): linear-gradient(180deg,#093368,#12549E),
    glass border rgba(255,255,255,.18). Emerald owns actions only. */
 :root{color-scheme:dark;font-family:'Cairo',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
-*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(180deg,#093368 0%,#12549E 100%)}
-body{margin:0;min-height:100svh;min-height:100dvh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background:linear-gradient(180deg,#093368 0%,#12549E 100%);text-align:center}
-main{width:min(82vw,550px);padding:clamp(32px,6vh,64px) clamp(18px,5vw,52px);margin:24px auto 110px;border-radius:24px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+*{box-sizing:border-box}html{min-height:100%;background-color:#12549E;background-image:linear-gradient(180deg,#093368 0%,#12549E 100%);background-attachment:fixed;background-repeat:no-repeat;background-size:cover}
+body{margin:0;min-height:100svh;min-height:100dvh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background-color:#12549E;background-image:linear-gradient(180deg,#093368 0%,#12549E 100%);background-attachment:fixed;background-repeat:no-repeat;background-size:cover;text-align:center}
+main{width:min(82vw,550px);padding:clamp(32px,6vh,64px) clamp(18px,5vw,52px);margin:24px auto 110px;border-radius:24px;background-image:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .logo{width:84px;height:84px;aspect-ratio:1;border-radius:24%;filter:drop-shadow(0 7px 15px rgba(0,13,56,.4))}
 h1{font-size:clamp(34px,7vw,56px);letter-spacing:-1.6px;margin:17px 0 2px;font-weight:800;text-shadow:0 2px 8px rgba(0,15,46,.25)}
 .subtitle{font-size:clamp(19px,3.7vw,29px);color:#d7eaf9;margin:8px 0 30px}
@@ -30,7 +30,7 @@ footer .copyright{display:flex;align-items:center;justify-content:center;gap:10p
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.shake{animation:none}}
 
 /* ===== Login card (logo-derived glass, tile blues) ===== */
-.l-card{width:100%;max-width:390px;margin:0 auto;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;padding:22px 18px 14px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
+.l-card{width:100%;max-width:390px;margin:0 auto;background-image:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;padding:22px 18px 14px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
 #login-card,#blocked-card{margin-top:12px}
 html[dir="ltr"] .l-card{text-align:left}
 html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria input,html.font-alexandria button{font-family:'Alexandria','Tajawal','Segoe UI',Tahoma,sans-serif}
@@ -52,11 +52,11 @@ html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria inpu
 .l-change:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 .l-editrow{display:flex;gap:8px}
 .l-editrow .l-ctl{flex:1}
-.l-save{flex:none;height:52px;border:none;border-radius:14px;padding:0 16px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(140,252,195,.6)}
+.l-save{flex:none;height:52px;border:none;border-radius:14px;padding:0 16px;background-image:linear-gradient(135deg,#065f46,#047857);color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:inset 0 1px 0 rgba(140,252,195,.6)}
 .l-save:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 /* Button: leaf hue deepened to the tile's depth, WHITE text (5.48-7.68:1 AA),
    bright leaf #02E89B as top highlight + focus ring, white login icon. */
-.btn{width:100%;height:56px;margin-top:16px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);transition:transform .12s,filter .12s}
+.btn{width:100%;height:56px;margin-top:16px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background-image:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);transition:transform .12s,filter .12s}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.98);box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 4px 12px rgba(4,120,87,.4)}
 .btn:focus-visible{outline:3px solid #02e89b;outline-offset:3px}
@@ -110,6 +110,32 @@ footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
   .logo{width:84px}h1{font-size:29px}.subtitle{margin-bottom:20px}}
 @media(max-height:700px){body{justify-content:flex-start}main{margin-top:16px}}
 @media(max-height:540px){body{padding-bottom:28px}footer{position:static;margin-top:20px;padding-bottom:12px}}
+
+/* ===== iOS viewport fix (30/11, user spec 15:32) — seamless bg + zero scroll =====
+   Gradient as SEPARATE properties (never the `background:` shorthand — it
+   resets background-color to transparent and the iOS canvas paints black).
+   `body` IS the launcher wrapper (main + footer are its flex children; no
+   separate wrapper div exists in the markup), so the spec's wrapper rules
+   (100dvh / flex column / space-between / safe-area padding) live on body.
+   RISKS (Gemini consult, recorded — spec followed as ordered):
+   (a) background-attachment:fixed is buggy in iOS Safari/WKWebView
+       (repaint glitches / gradient rendering black during momentum scroll);
+   (b) 100dvh can jump when mobile Safari chrome resizes (100svh/100% safer);
+   (c) the keyboard shrinks the viewport and can obscure inputs under
+       overflow:hidden (branch + PIN inputs on this page).
+   Edge case: an error banner (.l-err) on the smallest iPhones may push the
+   footer out of the clipped viewport; the login button stays reachable
+   because main is flex:none and body clips from the bottom. */
+html,body{margin:0;padding:0;width:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;background-color:#12549E;background-image:linear-gradient(180deg,#093368 0%,#12549E 100%);background-attachment:fixed;background-repeat:no-repeat;background-size:cover}
+body{display:flex;flex-direction:column;align-items:center;justify-content:space-between;max-height:100dvh;box-sizing:border-box;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:14px;padding-right:14px;-webkit-text-size-adjust:100%}
+main{flex:0 0 auto;min-width:0;width:100%;max-width:430px;margin:0 auto;box-sizing:border-box;overflow:hidden;padding-top:clamp(14px,2.5vh,32px);padding-bottom:clamp(14px,2.5vh,32px)}
+.logo{width:clamp(56px,10vh,84px);height:clamp(56px,10vh,84px)}
+h1{margin-top:clamp(8px,1.5vh,18px);margin-bottom:clamp(2px,.5vh,6px)}
+.subtitle{margin-top:clamp(4px,.75vh,6px);margin-bottom:clamp(12px,2.5vh,24px)}
+.l-card{padding-top:clamp(14px,2vh,22px);padding-bottom:clamp(10px,1.5vh,14px)}
+.l-field{margin-top:clamp(10px,1.5vh,16px)}
+.btn{margin-top:clamp(10px,1.5vh,16px)}
+footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px,1vh,10px) 10px 0}
 </style></head>
 <body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
 <noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق — Enable JavaScript to sign in to the app</div></noscript>
