@@ -200,8 +200,9 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
       btn=document.getElementById('submit-btn'), btnLabel=document.getElementById('submit-label'),
       loading=false, editing=false;
 
-  /* Browser gate: the form shows ONLY in iPhone standalone (profile) or
-     Android WebView (APK). Any ordinary browser gets the notice only. */
+  /* Platform detection: iPhone standalone (profile) vs Android WebView (APK)
+     vs a regular browser. Option A (30/11): the PIN form shows on ALL of
+     them — a regular browser logs in with branch + PIN only. */
   var ua=navigator.userAgent||'';
   var isStandalone=window.navigator.standalone===true;
   var isAndroid=/Android/i.test(ua);
@@ -235,7 +236,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
       return v;
     }catch(e){return 'pf-web';}
   }
-  function platform(){return isStandalone?'iPhone Profile':(isWebView?'Android APK':'Web');}
+  function platform(){return isStandalone?'iphone':(isWebView?'android':'web');}
 
   function showError(code,box){
     lastErr=code||'';
@@ -335,24 +336,23 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
      cleared — otherwise it would be pre-filled again for re-submit. */
   var params=new URLSearchParams(location.search);
   var errCode=params.get('err');
-  if(inApp){
-    card.hidden=false;drawBranch();
-    if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
-    else{
-      /* Saved branch + saved PIN: the bar shows «صيدلية: X» (fixed, not
-         editable) and the PIN is pre-filled masked with remember-me
-         checked — the user presses «دخول» himself. No auto-submit,
-         no spinner on open, no focus (no keyboard). */
-      var saved=loadPin(),b=getBranch();
-      if(saved&&b&&saved.b===b){
-        pin.value=saved.p;
-        var rem=document.getElementById('remember-pin');
-        if(rem)rem.checked=true;
-      }
+  /* BROWSER LOGIN (Option A, 30/11): the PIN form shows in a regular browser
+     too — browser users log in with branch + PIN only, no Google account.
+     The blocked card stays hidden (its markup is kept for the ?err= text
+     path in applyPrefs); the install links live in the footer. */
+  card.hidden=false;drawBranch();
+  if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
+  else{
+    /* Saved branch + saved PIN: the bar shows «صيدلية: X» (fixed, not
+       editable) and the PIN is pre-filled masked with remember-me
+       checked — the user presses «دخول» himself. No auto-submit,
+       no spinner on open, no focus (no keyboard). */
+    var saved=loadPin(),b=getBranch();
+    if(saved&&b&&saved.b===b){
+      pin.value=saved.p;
+      var rem=document.getElementById('remember-pin');
+      if(rem)rem.checked=true;
     }
-  }else{
-    blocked.hidden=false;
-    if(errCode){clearPin();lastErr=errCode;errBlocked.innerHTML=errText(errCode)+'<small>?err='+errCode+'</small>';errBlocked.hidden=false;}
   }
   /* Background prefs sync (never blocks the login): only when a branch is
      saved. A failed fetch leaves the cached/default rendering untouched. */
