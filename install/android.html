@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031a4a">
+<title>تثبيت PharmaFlow على Android</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;min-height:100svh;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:radial-gradient(ellipse 75% 40% at 3% 1%,rgba(33,240,247,.28),transparent 72%),radial-gradient(ellipse 85% 60% at 95% 58%,rgba(0,160,233,.20),transparent 74%),radial-gradient(ellipse 80% 50% at 30% 85%,rgba(0,105,214,.24),transparent 80%),linear-gradient(145deg,#075eac 0%,#06427e 33%,#031a4a 65%,#032657 100%);text-align:center}
+main{width:min(100%,430px);padding:26px 22px 20px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(137,237,253,.55);border-radius:24px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.logo{width:96px;height:96px;border-radius:23%;display:block;margin:0 auto 12px}
+h1{font-size:26px;margin:0 0 4px;color:#fff}
+.sub{font-size:15px;line-height:1.7;color:#c3f3f3;margin:0 0 14px}
+.details{font-size:12.5px;font-weight:700;color:#89edfd;background:rgba(255,255,255,.08);border:1px solid rgba(137,237,253,.35);border-radius:99px;padding:7px 14px;margin:0 0 18px;line-height:1.6}
+.details b{color:#fff}
+a.install,button.install{display:block;width:100%;height:56px;line-height:56px;border-radius:14px;background:linear-gradient(135deg,#065f46,#047857);color:#fff;font-size:18px;font-weight:800;text-decoration:none;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);cursor:pointer;font-family:inherit;padding:0}
+a.install:hover,button.install:hover{filter:brightness(1.08)}
+button.install{-webkit-appearance:none;appearance:none}
+ol{text-align:right;line-height:2;padding-inline-start:24px;margin:20px 0 0;font-size:15px;color:#e0eefa}
+ol li::marker{color:#02e89b;font-weight:800}
+small{display:block;color:#c1dcf0;line-height:1.7;font-size:13px;margin-top:16px}
+.divider{height:1px;background:rgba(137,237,253,.25);margin:20px 0 0}
+.share-title{font-size:14px;font-weight:800;color:#c3f3f3;margin:18px 0 10px}
+.share-row{display:flex;gap:10px}
+.share-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;padding:8px 10px}
+.share-btn.primary{width:100%;background:rgba(2,232,155,.16);border:1px solid #02e89b;color:#8cfcc3}
+.share-btn.wa{background:#25d366;border:1px solid #25d366;color:#fff}
+.share-btn.copy{background:rgba(255,255,255,.10);border:1px solid rgba(137,237,253,.45);color:#fff}
+.share-btn svg{width:20px;height:20px;flex:none}
+#share-status{font-size:12.5px;min-height:18px;color:#8cfcc3;margin-top:8px}
+footer{margin-top:18px;font-size:11px;color:#c1dcf0}
+</style>
+</head>
+<body><main>
+<img class="logo" src="../pharmaflow-icon-180.png" alt="PharmaFlow">
+<h1>PharmaFlow</h1>
+<p class="sub">تثبيت تطبيق PharmaFlow على جهاز Android.</p>
+<div class="details">PharmaFlow <b>v1.0.44</b> · <b>19,462,106 بايت</b> (≈ 19.5 MB)</div>
+<a class="install" href="https://drive.usercontent.google.com/download?id=1bXA0yo6c70H8s7-tvFGBeGLCEtwG0d9C&export=download&confirm=t">تنزيل التطبيق للأندرويد</a>
+<ol>
+<li>اضغط زر التنزيل وانتظر اكتمال تنزيل ملف APK.</li>
+<li>افتح الملف من الإشعار أو من مجلد التنزيلات.</li>
+<li>إذا طلب الهاتف السماح بالتثبيت من مصادر غير معروفة، اضغط «السماح» (أو فعّل «السماح بالتثبيت من هذا المصدر» لمتصفح Chrome).</li>
+<li>اضغط «تثبيت»، ثم «فتح» بعد اكتمال التثبيت.</li>
+<li>سجّل الدخول برقم الصيدلية والـ PIN.</li>
+</ol>
+<div class="divider"></div>
+<div class="share-title">شارك التطبيق مع زملائك في الصيدليات</div>
+<button id="share-native" class="share-btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>مشاركة التطبيق</button>
+<div id="share-fallback" class="share-row" hidden>
+<a id="share-wa" class="share-btn wa" href="#" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
+<button id="share-copy" class="share-btn copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"/></svg>نسخ الرابط</button>
+</div>
+<div id="share-status" role="status"></div>
+</main>
+<footer>© 2026 PharmaFlow</footer>
+<script>
+/* Share: the shared link is THIS install page (not the raw APK URL) — the
+   install page is the consistent share target for both platforms (it carries
+   the instructions + the download button the recipient needs). */
+(function(){
+var MSG='ثبّت تطبيق PharmaFlow على الأندرويد من هنا:';
+var nativeBtn=document.getElementById('share-native');
+var fallback=document.getElementById('share-fallback');
+var wa=document.getElementById('share-wa');
+var copyBtn=document.getElementById('share-copy');
+var status=document.getElementById('share-status');
+wa.href='https://wa.me/?text='+encodeURIComponent(MSG+' '+location.href);
+function shareText(){return MSG+' '+location.href;}
+if(navigator.share){
+  nativeBtn.hidden=false;fallback.hidden=true;
+  nativeBtn.addEventListener('click',function(){
+    navigator.share({title:'PharmaFlow',text:shareText(),url:location.href}).catch(function(){});
+  });
+}else{
+  nativeBtn.hidden=true;fallback.hidden=false;
+}
+copyBtn.addEventListener('click',function(){
+  function done(){status.textContent='تم نسخ الرابط';}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(done,function(){legacyCopy();});
+  }else{legacyCopy();}
+  function legacyCopy(){
+    var t=document.createElement('textarea');t.value=location.href;
+    document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');done();}catch(e){status.textContent='انسخ الرابط من شريط العنوان';}
+    t.remove();
+  }
+});
+})();
+</script></body></html>

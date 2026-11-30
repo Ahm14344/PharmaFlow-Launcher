@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Skin: logo-derived (palette sampled from the real PF icon) =====
    Tile blues #01123D / #0355A4, leaf green #02E89B, cyan #17CDCB,
@@ -33,20 +34,23 @@ footer .copyright{display:flex;align-items:center;justify-content:center;gap:10p
 
 /* ===== Login card (logo-derived glass, tile blues) ===== */
 .l-card{width:100%;max-width:390px;margin:0 auto;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(137,237,253,.55);border-radius:24px;padding:22px 18px 14px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
-.l-field{margin-top:14px}
+#login-card,#blocked-card{margin-top:12px}
+html[dir="ltr"] .l-card{text-align:left}
+html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria input,html.font-alexandria button{font-family:'Alexandria','Tajawal','Segoe UI',Tahoma,sans-serif}
+.l-field{margin-top:16px}
 .l-field:first-child{margin-top:0}
 .l-field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px;color:#c3f3f3}
 .l-ctl{position:relative}
 .l-ctl svg.ic{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:14px;width:20px;height:20px;color:#17cdcb;pointer-events:none}
-.l-field input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:19px;font-weight:800;padding:0 14px;padding-inline-start:46px;text-align:left;direction:ltr;outline:none}
-.l-field input::placeholder{color:rgba(195,243,243,.45);font-weight:700}
+.l-field input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:17px;font-weight:800;padding:0 14px;padding-inline-start:46px;text-align:left;direction:ltr;outline:none}
+.l-field input::placeholder{color:rgba(195,243,243,.78);font-weight:500}
 .l-field input:focus{border-color:#02e89b;box-shadow:0 0 0 3px rgba(2,232,155,.3)}
 .l-eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:10px;width:36px;height:36px;border:none;border-radius:10px;background:transparent;color:#89edfd;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .l-eye svg{width:20px;height:20px}
 .l-eye:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 /* Saved-branch bar */
 .l-mine{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(137,237,253,.45);border-radius:12px;padding:11px 12px;font-size:15px;font-weight:700;color:#fff}
-.l-mine b{font-size:19px;direction:ltr}
+.l-mine b{font-size:17px;direction:ltr}
 .l-change{margin-inline-start:auto;background:rgba(255,255,255,.94);color:#0355a4;border:none;border-radius:9px;padding:7px 13px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;flex:none}
 .l-change:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 .l-editrow{display:flex;gap:8px}
@@ -83,7 +87,7 @@ html,body{max-width:100%;overflow-x:hidden}body{overscroll-behavior:none;touch-a
 html,body{width:100%;min-width:0;max-width:100%;overflow-x:clip}
 body{
   min-height:100svh;min-height:100dvh;
-  padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 88px);
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 126px);
   justify-content:center;-webkit-text-size-adjust:100%;overflow-y:auto;overscroll-behavior-x:none
 }
 main{box-sizing:border-box;flex:0 1 auto;min-width:0;width:100%;max-width:430px;margin:0 auto;
@@ -110,19 +114,19 @@ footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
 @media(max-height:700px){body{justify-content:flex-start}main{margin-top:16px}}
 @media(max-height:540px){body{padding-bottom:28px}footer{position:static;margin-top:20px;padding-bottom:12px}}
 </style></head>
-<body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1><p class="subtitle">بوابة الصيدليات</p>
-<noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق</div></noscript>
+<body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
+<noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق — Enable JavaScript to sign in to the app</div></noscript>
 <div class="l-card" id="login-card" hidden>
   <form id="login-form" novalidate>
     <div class="l-err" id="err" role="alert" hidden></div>
     <div id="branch-area"></div>
-    <div class="l-field"><label for="pin">الرمز السري (PIN)</label><div class="l-ctl">
+    <div class="l-field"><div class="l-ctl">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="••••" aria-label="الرمز السري">
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="الرمز السري (PIN)" aria-label="الرمز السري">
       <button class="l-eye" id="eye" type="button" aria-label="إظهار الرمز السري" aria-pressed="false"><svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
     </div></div>
-    <button class="btn" id="submit-btn" type="submit"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="submit-label">الدخول للتطبيق</span></button>
-    <label class="l-remember"><input type="checkbox" id="remember-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15l8.5-8.5"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg><span>حفظ كلمة السر</span></label>
+    <button class="btn" id="submit-btn" type="submit"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="submit-label">دخول</span></button>
+    <label class="l-remember"><input type="checkbox" id="remember-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15l8.5-8.5"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg><span id="remember-label">حفظ كلمة السر</span></label>
   </form>
 </div>
 <div class="l-card" id="blocked-card" hidden>
@@ -130,7 +134,7 @@ footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
   <div class="l-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون<small>افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي</small></div>
 </div>
 </main>
-<footer lang="en" dir="ltr"><div class="l-install"><a class="l-inst" href="install/PharmaFlow_iPhone_FullScreen_V5.mobileconfig" aria-label="Install on iPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg><span>iPhone</span></a><a class="l-inst" href="https://drive.usercontent.google.com/download?id=1bXA0yo6c70H8s7-tvFGBeGLCEtwG0d9C&export=download&confirm=t" aria-label="Download the Android app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg><span>Android</span></a></div><div class="copyright"><span>© <span class="year" id="year"></span> PharmaFlow. All Rights Reserved.</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
+<footer lang="en" dir="ltr"><div class="l-install"><a class="l-inst" id="inst-iphone" href="install/iphone.html" aria-label="Install on iPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg><span>iPhone</span></a><a class="l-inst" id="inst-android" href="install/android.html" aria-label="Download the Android app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg><span>Android</span></a></div><div class="copyright"><span>© <span class="year" id="year"></span> PharmaFlow. All Rights Reserved.</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(d=>{if(typeof d.version==='string'&&/^\d+\.\d+\.\d+$/.test(d.version)){const el=document.getElementById('version');el.textContent='v'+d.version;el.hidden=false}}).catch(()=>{});
@@ -139,14 +143,56 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
 (function(){
   var BRANCH_KEY='pf_launcher_branch_v1', DEV_KEY='pf_launcher_dev_v1';
   var GATEWAY='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec';
-  var ERR_MSGS={
-    pin_wrong:'الرمز السري (PIN) غير صحيح — تحقق وحاول مرة أخرى',
-    pin_missing:'أدخل الرمز السري (PIN) ثم حاول مرة أخرى',
-    branch_invalid:'رقم الفرع غير صحيح — تحقق وحاول مرة أخرى',
-    session_expired:'انتهت الجلسة — أدخل الرمز السري مرة أخرى',
-    forbidden:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',
-    server_error:'تعذّر التحقق الآن — حاول مرة أخرى بعد قليل'
+  var PREFS_KEY='pf_launcher_prefs_v1';
+  var ALEX_URL='https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&display=swap';
+  /* Lang+font sync (30/11 01:08): the page writes lang+font per branch to
+     the Gateway on every Settings change; the Launcher fetches the branch's
+     prefs on open. Contract: GET <GATEWAY>/exec?action=branchPrefs&branch=<n>
+     -> {"lang":"ar"|"en","font":"tajawal"|"alexandria"}. Every user-visible
+     string lives here, ar + en. Default ar + Tajawal. */
+  var I18N={
+  ar:{branchLabel:'رقم الصيدلية',pinLabel:'الرمز السري (PIN)',pinAria:'الرمز السري',eyeShow:'إظهار الرمز السري',eyeHide:'إخفاء الرمز السري',login:'دخول',loading:'جارٍ التحقق…',remember:'حفظ كلمة السر',barPrefix:'صيدلية:',change:'تغيير',save:'حفظ',blockedMain:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',blockedSmall:'افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي',installIphone:'تثبيت على iPhone',installAndroid:'تنزيل تطبيق Android',errFallback:'تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى',errors:{pin_wrong:'الرمز السري (PIN) غير صحيح — تحقق وحاول مرة أخرى',pin_missing:'أدخل الرمز السري (PIN) ثم حاول مرة أخرى',branch_invalid:'رقم الصيدلية غير صحيح — تحقق وحاول مرة أخرى',session_expired:'انتهت الجلسة — أدخل الرمز السري مرة أخرى',missing_credentials:'بيانات الدخول ناقصة — أعد المحاولة',locked:'تم إيقاف هذه الصيدلية مؤقتًا بعد عدة محاولات خاطئة — حاول بعد 10 دقائق',forbidden:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',server_error:'تعذّر التحقق الآن — حاول مرة أخرى بعد قليل'}},
+  en:{branchLabel:'Pharmacy number',pinLabel:'PIN',pinAria:'PIN',eyeShow:'Show PIN',eyeHide:'Hide PIN',login:'Login',loading:'Verifying…',remember:'Remember password',barPrefix:'Pharmacy:',change:'Change',save:'Save',blockedMain:'Sign-in is limited to the PharmaFlow app and the iPhone profile',blockedSmall:'Open the app from the phone’s home-screen icon — sign-in is not possible from a regular browser',installIphone:'Install on iPhone',installAndroid:'Download the Android app',errFallback:'Couldn’t sign in — please check your details and try again',errors:{pin_wrong:'Incorrect PIN — please check and try again',pin_missing:'Enter your PIN and try again',branch_invalid:'Incorrect pharmacy number — please check and try again',session_expired:'Session expired — please enter your PIN again',missing_credentials:'Login details are incomplete — please try again',locked:'This pharmacy is temporarily locked after several wrong attempts — try again in 10 minutes',forbidden:'Sign-in is limited to the PharmaFlow app and the iPhone profile',server_error:'Verification is unavailable right now — please try again shortly'}}
   };
+  var curPrefs={lang:'ar',font:'tajawal'};
+  function T(k){var d=I18N[curPrefs.lang]||I18N.ar;return (d[k]!==undefined?d[k]:I18N.ar[k]);}
+  function loadPrefs(){try{var raw=localStorage.getItem(PREFS_KEY);if(!raw)return null;var o=JSON.parse(raw);if(!o||typeof o!=='object')return null;var p={lang:curPrefs.lang,font:curPrefs.font},ok=false;if(o.lang==='en'||o.lang==='ar'){p.lang=o.lang;ok=true;}if(o.font==='alexandria'||o.font==='tajawal'){p.font=o.font;ok=true;}return ok?p:null;}catch(e){return null;}}
+  function savePrefs(p){try{localStorage.setItem(PREFS_KEY,JSON.stringify({lang:p.lang,font:p.font}));}catch(e){}}
+  var alexLoaded=false;
+  function loadAlexandria(){if(alexLoaded)return;alexLoaded=true;var l=document.createElement('link');l.rel='stylesheet';l.href=ALEX_URL;document.head.appendChild(l);}
+  var lastErr='';
+  function applyPrefs(p){
+    if(!p)return;
+    curPrefs={lang:p.lang,font:p.font};
+    var d=document.documentElement;
+    d.lang=p.lang;d.dir=(p.lang==='en')?'ltr':'rtl';
+    d.classList.toggle('font-alexandria',p.font==='alexandria');
+    if(p.font==='alexandria')loadAlexandria();
+    pin.setAttribute('placeholder',T('pinLabel'));
+    pin.setAttribute('aria-label',T('pinAria'));
+    eye.setAttribute('aria-label',(pin.type==='password')?T('eyeShow'):T('eyeHide'));
+    if(!loading&&btnLabel)btnLabel.textContent=T('login');
+    var rem=document.getElementById('remember-label');if(rem)rem.textContent=T('remember');
+    var ii=document.getElementById('inst-iphone');if(ii)ii.setAttribute('aria-label',T('installIphone'));
+    var ia=document.getElementById('inst-android');if(ia)ia.setAttribute('aria-label',T('installAndroid'));
+    var note=document.querySelector('#blocked-card .l-note');
+    if(note){for(var i=0;i<note.childNodes.length;i++){var n=note.childNodes[i];if(n.nodeType===3&&n.textContent.trim()){n.textContent=T('blockedMain');break;}}var sm=note.querySelector('small');if(sm)sm.textContent=T('blockedSmall');}
+    if(lastErr){if(!errBox.hidden)errBox.innerHTML=errText(lastErr)+'<small>?err='+lastErr+'</small>';if(!errBlocked.hidden)errBlocked.innerHTML=errText(lastErr)+'<small>?err='+lastErr+'</small>';}
+    if(!editing)drawBranch();
+  }
+  function fetchPrefs(b){
+    fetch(GATEWAY+'?action=branchPrefs&branch='+encodeURIComponent(b),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+      .then(function(o){
+        if(!o||typeof o!=='object')return;
+        var p={lang:curPrefs.lang,font:curPrefs.font},ok=false;
+        if(o.lang==='en'||o.lang==='ar'){p.lang=o.lang;ok=true;}
+        if(o.font==='alexandria'||o.font==='tajawal'){p.font=o.font;ok=true;}
+        if(!ok)return;
+        if(p.lang!==curPrefs.lang||p.font!==curPrefs.font){savePrefs(p);applyPrefs(p);}
+      })
+      .catch(function(){/* prefs are best-effort: a failed fetch leaves the cached/default rendering untouched */});
+  }
   var card=document.getElementById('login-card'), blocked=document.getElementById('blocked-card'),
       form=document.getElementById('login-form'), errBox=document.getElementById('err'),
       errBlocked=document.getElementById('err-blocked'), branchArea=document.getElementById('branch-area'),
@@ -174,7 +220,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   function savePin(b,p){try{var o=obfPin(p);if(o)localStorage.setItem(PIN_KEY,JSON.stringify({b:b,p:o}));}catch(e){}}
   function loadPin(){try{var raw=localStorage.getItem(PIN_KEY);if(!raw)return null;var o=JSON.parse(raw);if(!o||typeof o.p!=='string')return null;var d=deobfPin(o.p);if(!/^\d{1,12}$/.test(d))return null;return {b:o.b,p:d};}catch(e){return null;}}
   function clearPin(){try{localStorage.removeItem(PIN_KEY);}catch(e){}}
-  function errText(code){return ERR_MSGS[code]||'تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى';}
+  function errText(code){var d=I18N[curPrefs.lang]||I18N.ar;if(d.errors&&d.errors[code])return d.errors[code];if(I18N.ar.errors[code])return I18N.ar.errors[code];return d.errFallback||I18N.ar.errFallback;}
 
   /* Stable device fingerprint (first-party, persistent, one per device). */
   function getDeviceId(){
@@ -192,6 +238,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   function platform(){return isStandalone?'iPhone Profile':(isWebView?'Android APK':'Web');}
 
   function showError(code,box){
+    lastErr=code||'';
     var el=box||errBox;
     el.innerHTML=errText(code)+(code?'<small>?err='+code+'</small>':'');
     el.hidden=false;
@@ -201,28 +248,31 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
 
   /* Branch area: saved bar («صيدلية: X تغيير» + PIN only) or the edit row. */
   function branchInputHTML(val){
-    return '<div class="l-field"><label for="branch">رقم الفرع</label><div class="l-ctl">'
+    return '<div class="l-field"><div class="l-ctl">'
       +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
-      +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="1205" value="'+val+'" aria-label="رقم الفرع">'
+      +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+val+'" aria-label="'+T('branchLabel')+'">'
       +'</div></div>';
   }
   function drawBranch(){
     var b=getBranch();
     var saved=loadPin();
-    /* Both saved: the form opens PRE-FILLED (branch editable, PIN masked,
-       remember-me checked) and WAITS for «دخول للتطبيق» — no auto-submit.
-       Branch saved but PIN not saved: the «صيدلية: X تغيير» bar + PIN only. */
+    /* Saved branch: FIXED bar («صيدلية: X تغيير»), never an editable input
+       on open — an editable branch input pulls the iOS keyboard up on
+       every open. The PIN (if saved for this branch) is pre-filled masked
+       and the user just presses «دخول». Tapping «تغيير» reveals the
+       editable «رقم الصيدلية» field. First registration (no saved branch)
+       shows the editable field. No input is focused on open. */
     var prefilled=!!(b&&saved&&saved.b===b);
-    if(b&&!editing&&!prefilled){
-      branchArea.innerHTML='<div class="l-mine"><span>صيدلية:</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">تغيير</button></div>'
+    if(b&&!editing){
+      branchArea.innerHTML='<div class="l-mine"><span>'+T('barPrefix')+'</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">'+T('change')+'</button></div>'
         +'<input id="branch" type="hidden" value="'+b+'">';
-      document.getElementById('change-branch').onclick=function(){clearPin();editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
+      document.getElementById('change-branch').onclick=function(){clearPin();pin.value='';editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
     }else{
       branchArea.innerHTML=editing
-        ?'<div class="l-field"><label for="branch">رقم الفرع</label><div class="l-editrow"><div class="l-ctl">'
+        ?'<div class="l-field"><div class="l-editrow"><div class="l-ctl">'
           +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
-          +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="1205" value="'+b+'" aria-label="رقم الفرع">'
-          +'</div><button class="l-save" id="save-branch" type="button">حفظ</button></div></div>'
+          +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+b+'" aria-label="'+T('branchLabel')+'">'
+          +'</div><button class="l-save" id="save-branch" type="button">'+T('save')+'</button></div></div>'
         :branchInputHTML(b);
       var inp=document.getElementById('branch');
       inp.oninput=function(){
@@ -246,7 +296,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     var show=pin.type==='password';
     pin.type=show?'text':'password';
     eye.setAttribute('aria-pressed',String(show));
-    eye.setAttribute('aria-label',show?'إخفاء الرمز السري':'إظهار الرمز السري');
+    eye.setAttribute('aria-label',show?T('eyeHide'):T('eyeShow'));
     document.getElementById('eye-open').style.display=show?'none':'';
     document.getElementById('eye-off').style.display=show?'':'none';
     pin.focus();
@@ -267,14 +317,18 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     if(rem){if(rem.checked)savePin(b,p);else clearPin();}
     loading=true;btn.disabled=true;pin.disabled=true;
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
-    btn.innerHTML='<span class="spin"></span><span>جارٍ التحقق…</span>';
+    btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
     var url=GATEWAY+'?branch='+encodeURIComponent(b)+'&pin='+encodeURIComponent(p)
       +'&dev='+encodeURIComponent(getDeviceId())+'&plat='+encodeURIComponent(platform());
     window.location.replace(url);
   });
 
-  /* No auto-submit: a saved branch + saved PIN only pre-fills the form —
-     the user presses «دخول للتطبيق» himself (see the init block below). */
+  /* No auto-submit: a saved branch + saved PIN only pre-fills the PIN —
+     the user presses «دخول» himself (see the init block below). */
+
+  /* Prefs (lang+font) from the last-known cache apply BEFORE first paint —
+     the login form renders immediately, never waiting on the network. */
+  var cachedPrefs=loadPrefs();if(cachedPrefs)applyPrefs(cachedPrefs);
 
   /* Gate + ?err= handling. The error never clears the entered branch.
      A ?err= redirect means the PIN was rejected, so the saved PIN is
@@ -285,9 +339,10 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     card.hidden=false;drawBranch();
     if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
     else{
-      /* Saved branch + saved PIN: pre-fill the form (branch editable, PIN
-         masked, remember-me checked) and WAIT — the user presses
-         «دخول للتطبيق» himself. No auto-submit, no spinner on open. */
+      /* Saved branch + saved PIN: the bar shows «صيدلية: X» (fixed, not
+         editable) and the PIN is pre-filled masked with remember-me
+         checked — the user presses «دخول» himself. No auto-submit,
+         no spinner on open, no focus (no keyboard). */
       var saved=loadPin(),b=getBranch();
       if(saved&&b&&saved.b===b){
         pin.value=saved.p;
@@ -297,8 +352,11 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     }
   }else{
     blocked.hidden=false;
-    if(errCode){clearPin();errBlocked.innerHTML=errText(errCode)+'<small>?err='+errCode+'</small>';errBlocked.hidden=false;}
+    if(errCode){clearPin();lastErr=errCode;errBlocked.innerHTML=errText(errCode)+'<small>?err='+errCode+'</small>';errBlocked.hidden=false;}
   }
+  /* Background prefs sync (never blocks the login): only when a branch is
+     saved. A failed fetch leaves the cached/default rendering untouched. */
+  var savedB=getBranch();if(savedB)fetchPrefs(savedB);
 })();
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
