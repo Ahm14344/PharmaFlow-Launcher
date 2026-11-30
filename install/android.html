@@ -69,8 +69,12 @@ footer{margin-top:18px;font-size:11px;color:#c1dcf0}
 <footer>PharmaFlow 2026 ©</footer>
 <script>
 /* Back + stepped 10-bar battery progress (staged UI only).
-   The real APK download is the unchanged anchor href above; this script only
-   morphs the button, locks repeat taps, and cleans up its own timers. */
+   APK-RESOLVER 30/11: the anchor href above is UNCHANGED (no-JS fallback to
+   the Drive URL). On click JS preventDefaults, runs the battery AND fetches
+   the APK as base64 from the Gateway (?action=apkFile) IN PARALLEL, then
+   decodes to a Blob and triggers the download — the page never navigates,
+   so the 3 s battery always reaches 100%. On fetch failure it falls back
+   to the Drive href. Battery timing is NOT tied to fetch progress. */
 (function(){
 var btn=document.getElementById('dl-btn');
 var battery=document.getElementById('battery');
@@ -119,7 +123,19 @@ function startBattery(){
     }
   },300);
 }
-btn.addEventListener('click',startBattery);
+var APK_GATEWAY='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=apkFile';
+function apkB64ToBlob(b64){var out=[],CH=32768,i,s,u,j;for(i=0;i<b64.length;i+=CH){s=atob(b64.slice(i,i+CH));u=new Uint8Array(s.length);for(j=0;j<s.length;j++)u[j]=s.charCodeAt(j);out.push(u);}return new Blob(out,{type:'application/vnd.android.package-archive'});}
+function fetchApk(){
+  var href=btn.href;
+  fetch(APK_GATEWAY).then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.ok||!d.base64)throw new Error('apkFile');
+    var url=URL.createObjectURL(apkB64ToBlob(d.base64));
+    var l=document.createElement('a');l.href=url;l.download='PharmaFlow-Pharmacy.apk';
+    document.body.appendChild(l);l.click();l.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }).catch(function(){window.location.href=href;});
+}
+btn.addEventListener('click',function(ev){ev.preventDefault();if(started)return;startBattery();fetchApk();});
 resetBtn.addEventListener('click',resetUI);
 if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
 })();
