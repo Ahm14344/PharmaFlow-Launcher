@@ -12,9 +12,9 @@
 :root{color-scheme:dark;font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100dvh;min-height:100svh;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:radial-gradient(ellipse 75% 40% at 3% 1%,rgba(33,240,247,.28),transparent 72%),radial-gradient(ellipse 85% 60% at 95% 58%,rgba(0,160,233,.20),transparent 74%),radial-gradient(ellipse 80% 50% at 30% 85%,rgba(0,105,214,.24),transparent 80%),linear-gradient(145deg,#075eac 0%,#06427e 33%,#031a4a 65%,#032657 100%);text-align:center}
-main{width:min(100%,430px);padding:26px 22px 20px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(137,237,253,.55);border-radius:24px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
-.logo{width:96px;height:96px;border-radius:23%;display:block;margin:0 auto 12px}
+body{margin:0;min-height:100dvh;min-height:100svh;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(180deg,#093368 0%,#12549E 100%);text-align:center}
+main{width:min(100%,430px);padding:26px 22px 20px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.logo{width:84px;height:84px;border-radius:23%;display:block;margin:0 auto 12px}
 h1{font-size:26px;margin:0 0 4px;color:#fff}
 .sub{font-size:15px;line-height:1.7;color:#c3f3f3;margin:0 0 14px}
 .details{font-size:12.5px;font-weight:700;color:#89edfd;background:rgba(255,255,255,.08);border:1px solid rgba(137,237,253,.35);border-radius:99px;padding:7px 14px;margin:0 0 18px;line-height:1.6}
@@ -26,48 +26,56 @@ ol{text-align:right;line-height:2;padding-inline-start:24px;margin:20px 0 0;font
 ol li::marker{color:#02e89b;font-weight:800}
 small{display:block;color:#c1dcf0;line-height:1.7;font-size:13px;margin-top:16px}
 #info{font-size:13px;min-height:20px;color:#89edfd;margin-top:8px}
-.divider{height:1px;background:rgba(137,237,253,.25);margin:20px 0 0}
-.share-title{font-size:14px;font-weight:800;color:#c3f3f3;margin:18px 0 10px}
-.share-row{display:flex;gap:10px}
-.share-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;padding:8px 10px}
-.share-btn.primary{width:100%;background:rgba(2,232,155,.16);border:1px solid #02e89b;color:#8cfcc3}
-.share-btn.wa{background:#25d366;border:1px solid #25d366;color:#fff}
-.share-btn.copy{background:rgba(255,255,255,.10);border:1px solid rgba(137,237,253,.45);color:#fff}
+.top-row{display:flex;justify-content:flex-start;margin-bottom:10px}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:800;text-decoration:none;font-family:inherit;cursor:pointer}
+.back-btn:hover{background:rgba(255,255,255,.18)}
+.back-btn svg{width:16px;height:16px;flex:none}
+.dl-zone{position:relative}
+a.install.dl-active,button.install.dl-active{position:relative;display:flex;align-items:center;height:54px;line-height:normal;padding:6px 12px;background:#BFDBFE;border-color:#BFDBFE;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:default}
+a.install.dl-active:hover,button.install.dl-active:hover{filter:none}
+.battery{position:relative;flex:1;display:flex;gap:4px;align-items:center;min-width:0}
+.bar{flex:1;min-width:0;height:40px;border-radius:6px;background:#E2E8F0}
+.bar.on{background:linear-gradient(180deg,#34D399 0%,#10B981 55%,#059669 100%);animation:bar-pop .3s ease}
+@keyframes bar-pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.batt-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:1px solid rgba(9,51,104,.18);box-shadow:0 2px 8px rgba(3,26,74,.25);border-radius:99px;padding:4px 12px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:15px;font-weight:800;color:#093368;line-height:1.2;white-space:nowrap}
+.batt-cap{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:6px;height:22px;background:#BFDBFE;border-radius:3px}
+.batt-cap.lit{background:linear-gradient(180deg,#34D399,#059669)}
+.dl-caption{font-size:13px;font-weight:700;color:#fff;margin-top:10px;min-height:20px}
+.dl-done{margin-top:12px;background:rgba(2,232,155,.14);border:1px solid #02e89b;color:#8cfcc3;border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:800;line-height:1.7}
+.dl-reset{display:block;margin:8px auto 0;background:none;border:0;color:#c3f3f3;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 8px}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:14px;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;padding:8px 10px;-webkit-appearance:none;appearance:none}
+.share-btn:hover{background:rgba(255,255,255,.18)}
 .share-btn svg{width:20px;height:20px;flex:none}
-#share-status{font-size:12.5px;min-height:18px;color:#8cfcc3;margin-top:8px}
 footer{margin-top:18px;font-size:11px;color:#c1dcf0}
 </style>
 </head>
 <body><main>
+<div class="top-row"><a id="back-btn" class="back-btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>رجوع</a></div>
 <img class="logo" src="../pharmaflow-icon-180.png" alt="PharmaFlow">
 <h1>PharmaFlow</h1>
-<p class="sub">تثبيت أيقونة PharmaFlow بملء الشاشة على iPhone، بدون تغيير إعدادات البرنامج.</p>
-<div class="details">بروفايل PharmaFlow · iPhone Full Screen V5 · <b>55,791 بايت</b></div>
-<button id="download-profile" class="install" type="button">تنزيل بروفايل للآيفون</button>
-<ol>
-<li>افتح هذه الصفحة من تطبيق Safari.</li>
-<li>اضغط «تنزيل بروفايل للآيفون» ثم احفظ الملف إذا ظهر خيار الحفظ.</li>
-<li>افتح الإعدادات ← تم تنزيل ملف تعريف ← تثبيت.</li>
-<li>افتح PharmaFlow من أيقونة الشاشة الرئيسية.</li>
-</ol>
-<small>تم اعتماد طريقة التنزيل التي نجحت على iPhone 13.</small>
-<div id="info" role="status"></div>
-<div class="divider"></div>
-<div class="share-title">شارك التطبيق مع زملائك في الصيدليات</div>
-<button id="share-native" class="share-btn primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>مشاركة التطبيق</button>
-<div id="share-fallback" class="share-row" hidden>
-<a id="share-wa" class="share-btn wa" href="#" target="_blank" rel="noopener">مشاركة عبر واتساب</a>
-<button id="share-copy" class="share-btn copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8v-2a2 2 0 0 0 -2 -2h-8a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h2"/></svg>نسخ الرابط</button>
+<div class="details">بروفايل iPhone Full Screen V5 • <b>55.8 KB</b></div>
+<div class="dl-zone" id="dl-zone">
+<button id="download-profile" class="install" type="button"><span class="dl-label">تنزيل بروفايل للآيفون</span><span class="battery" id="battery" hidden><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="batt-badge"><span class="batt-pct" id="batt-pct">0%</span></span></span><span class="batt-cap" id="batt-cap" hidden></span></button>
+<div class="dl-caption" id="dl-caption" hidden>جاري تجهيز البروفايل...</div>
+<div class="dl-done" id="dl-done" hidden>✓ تم تجهيز البروفايل — انتقل للإعدادات للتثبيت<button type="button" class="dl-reset" id="dl-reset">إعادة التحميل</button></div>
 </div>
-<div id="share-status" role="status"></div>
+<button id="share-btn" class="share-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="share-label">شارك البروفايل</span></button>
+<ol>
+<li>افتح هذه الصفحة في Safari واضغط «تنزيل البروفايل».</li>
+<li>افتح «الإعدادات» ثم «تم تنزيل ملف تعريف».</li>
+<li>اضغط «تثبيت» وأكّد التثبيت، وأدخل رمز القفل إذا طُلب.</li>
+<li>افتح PharmaFlow من أيقونة الشاشة الرئيسية وسجّل الدخول برقم الصيدلية والـ PIN.</li>
+</ol>
+<div id="info" role="status"></div>
 </main>
-<footer>© 2026 PharmaFlow</footer>
+<footer>PharmaFlow 2026 ©</footer>
 <script>
-/* Download: unchanged from the verified page (fetch -> Blob -> download trigger). */
+/* Download: unchanged from the verified page (fetch -> Blob -> download trigger).
+   Progress/caption/confirmation are now carried by the battery UI below; #info
+   is kept only for the error path (which also resets the button for a retry). */
 document.querySelector('#download-profile').addEventListener('click',async function(){
 const status=document.querySelector('#info');
 try{
-status.textContent='جاري تجهيز التنزيل…';
 const res=await fetch('./PharmaFlow_iPhone_FullScreen_V5.mobileconfig',{cache:'no-store'});
 if(!res.ok)throw Error('download failed');
 const data=await res.arrayBuffer();
@@ -75,41 +83,89 @@ const blob=new Blob([data],{type:'application/x-apple-aspen-config'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');a.href=url;a.download='PharmaFlow_iPhone_FullScreen_V5.mobileconfig';
 document.body.appendChild(a);a.click();a.remove();
-status.textContent='بعد التنزيل افتح الإعدادات ثم ملف التعريف.';
 setTimeout(()=>URL.revokeObjectURL(url),60000);
-}catch(e){status.textContent='لو لم يكتمل التنزيل، افتح الصفحة في Safari وحاول مرة أخرى.';}
+}catch(e){status.textContent='لو لم يكتمل التنزيل، افتح الصفحة في Safari وحاول مرة أخرى.';if(window.__pfDlReset)window.__pfDlReset();}
 });
-/* Share: the shared link is THIS install page (not the raw .mobileconfig —
-   the raw file renders as text inside WhatsApp's in-app WebView and cannot
-   install from there; the install page is what the recipient needs). */
+/* Back + stepped 10-bar battery progress (staged UI only — download trigger above unchanged). */
+(function(){
+var btn=document.getElementById('download-profile');
+var battery=document.getElementById('battery');
+var cap=document.getElementById('batt-cap');
+var pct=document.getElementById('batt-pct');
+var caption=document.getElementById('dl-caption');
+var done=document.getElementById('dl-done');
+var resetBtn=document.getElementById('dl-reset');
+var backBtn=document.getElementById('back-btn');
+var bars=battery.querySelectorAll('.bar');
+var timer=null,finishTimer=null,started=false;
+function cleanup(){if(timer){clearInterval(timer);timer=null;}if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}}
+function resetUI(){
+  cleanup();started=false;
+  btn.classList.remove('dl-active');
+  btn.removeAttribute('aria-disabled');
+  btn.style.pointerEvents='';
+  btn.hidden=false;
+  battery.hidden=true;cap.hidden=true;cap.classList.remove('lit');
+  caption.hidden=true;done.hidden=true;
+  pct.textContent='0%';
+  bars.forEach(function(b){b.classList.remove('on');});
+  var label=btn.querySelector('.dl-label');if(label)label.hidden=false;
+}
+window.__pfDlReset=resetUI;
+function startBattery(){
+  if(started)return;started=true;
+  btn.classList.add('dl-active');
+  btn.setAttribute('aria-disabled','true');
+  btn.style.pointerEvents='none';
+  var label=btn.querySelector('.dl-label');if(label)label.hidden=true;
+  battery.hidden=false;cap.hidden=false;
+  caption.hidden=false;
+  pct.textContent='0%';
+  var i=0;
+  timer=setInterval(function(){
+    i++;
+    if(i>10){clearInterval(timer);timer=null;return;}
+    bars[i-1].classList.add('on');
+    pct.textContent=(i*10)+'%';
+    if(i===10){
+      cap.classList.add('lit');
+      finishTimer=setTimeout(function(){
+        btn.hidden=true;caption.hidden=true;
+        done.hidden=false;
+      },600);
+    }
+  },300);
+}
+btn.addEventListener('click',startBattery);
+resetBtn.addEventListener('click',resetUI);
+if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
+})();
+/* Share (restored from live): the shared link is THIS install page — the
+   install page is the consistent share target (the raw .mobileconfig renders
+   as text inside WhatsApp's in-app WebView and cannot install from there).
+   No navigator.share -> copy the link to the clipboard, with the button
+   label as the only feedback. */
 (function(){
 var MSG='ثبّت PharmaFlow على الآيفون من هنا:';
-var nativeBtn=document.getElementById('share-native');
-var fallback=document.getElementById('share-fallback');
-var wa=document.getElementById('share-wa');
-var copyBtn=document.getElementById('share-copy');
-var status=document.getElementById('share-status');
-wa.href='https://wa.me/?text='+encodeURIComponent(MSG+' '+location.href);
+var btn=document.getElementById('share-btn');
+var label=document.getElementById('share-label');
 function shareText(){return MSG+' '+location.href;}
-if(navigator.share){
-  nativeBtn.hidden=false;fallback.hidden=true;
-  nativeBtn.addEventListener('click',function(){
-    navigator.share({title:'PharmaFlow',text:shareText(),url:location.href}).catch(function(){});
-  });
-}else{
-  nativeBtn.hidden=true;fallback.hidden=false;
-}
-copyBtn.addEventListener('click',function(){
-  function done(){status.textContent='تم نسخ الرابط';}
+function copyLink(){
+  function done(){var t=label.textContent;label.textContent='تم نسخ الرابط';setTimeout(function(){label.textContent=t;},2000);}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(location.href).then(done,function(){legacyCopy();});
   }else{legacyCopy();}
   function legacyCopy(){
-    var t=document.createElement('textarea');t.value=location.href;
-    document.body.appendChild(t);t.select();
-    try{document.execCommand('copy');done();}catch(e){status.textContent='انسخ الرابط من شريط العنوان';}
-    t.remove();
+    var ta=document.createElement('textarea');ta.value=location.href;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){}
+    ta.remove();
   }
+}
+btn.addEventListener('click',function(){
+  if(navigator.share){
+    navigator.share({title:'PharmaFlow',text:shareText(),url:location.href}).catch(function(){});
+  }else{copyLink();}
 });
 })();
 </script></body></html>

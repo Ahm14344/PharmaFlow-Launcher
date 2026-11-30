@@ -13,27 +13,24 @@
 <style>
 /* ===== Skin: logo-derived (palette sampled from the real PF icon) =====
    Tile blues #01123D / #0355A4, leaf green #02E89B, cyan #17CDCB,
-   letters near-white #C3F3F3. Background = the OLD Launcher blue kept
-   verbatim (user decision 29/11): linear-gradient(145deg,#075eac,#06427e,
-   #031a4a,#032657) + cyan radial glows. Emerald owns actions only. */
+   letters near-white #C3F3F3. Background = unified spec identity
+   (visual-matching 30/11): linear-gradient(180deg,#093368,#12549E),
+   glass border rgba(255,255,255,.18). Emerald owns actions only. */
 :root{color-scheme:dark;font-family:'Cairo',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box}html{min-height:100%;background:#042d64}
-body{margin:0;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background:radial-gradient(ellipse 75% 40% at 3% 1%,rgba(33,240,247,.78),transparent 72%),radial-gradient(ellipse 85% 60% at 95% 58%,rgba(0,160,233,.44),transparent 74%),radial-gradient(ellipse 80% 50% at 30% 85%,rgba(0,105,214,.54),transparent 80%),linear-gradient(145deg,#075eac 0%,#06427e 33%,#031a4a 65%,#032657 100%);text-align:center}
-body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
-body:before{background:radial-gradient(ellipse 105% 25% at 100% 33%,rgba(31,224,246,.30),transparent 72%),radial-gradient(ellipse 100% 30% at 0 70%,rgba(19,205,255,.3),transparent 75%);clip-path:polygon(0 20%,100% 0,100% 100%,0 90%)}
-body:after{background:linear-gradient(125deg,transparent 30%,rgba(68,241,255,.13) 45%,transparent 58%);transform:skewY(-14deg)}
-main{width:min(82vw,550px);padding:clamp(32px,6vh,64px) clamp(18px,5vw,52px);margin:24px auto 110px;border-radius:clamp(34px,7vw,62px);background:linear-gradient(145deg,rgba(80,216,250,.23),rgba(12,85,161,.25) 55%,rgba(22,185,237,.18));border:1px solid rgba(161,246,255,.72);box-shadow:inset 0 0 32px rgba(102,235,255,.20),0 0 32px rgba(35,211,255,.18),0 20px 55px rgba(0,15,50,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.logo{width:clamp(128px,28vw,206px);height:auto;aspect-ratio:1;border-radius:24%;filter:drop-shadow(0 7px 15px rgba(0,13,56,.4))}
+body{margin:0;min-height:100svh;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden;isolation:isolate;background:linear-gradient(180deg,#093368 0%,#12549E 100%);text-align:center}
+main{width:min(82vw,550px);padding:clamp(32px,6vh,64px) clamp(18px,5vw,52px);margin:24px auto 110px;border-radius:24px;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{width:84px;height:84px;aspect-ratio:1;border-radius:24%;filter:drop-shadow(0 7px 15px rgba(0,13,56,.4))}
 h1{font-size:clamp(34px,7vw,56px);letter-spacing:-1.6px;margin:17px 0 2px;font-weight:800;text-shadow:0 2px 8px rgba(0,15,46,.25)}
 .subtitle{font-size:clamp(19px,3.7vw,29px);color:#d7eaf9;margin:8px 0 30px}
 footer{position:absolute;bottom:0;left:0;right:0;padding:18px 10px max(24px,env(safe-area-inset-bottom));color:#e0eefa;font-size:clamp(10px,1.9vw,13px);line-height:1.7;text-align:center;background:transparent}
 footer .copyright{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}footer .year{color:#47e7f1;font-weight:700}footer .version{border:1px solid rgba(202,235,255,.35);border-radius:99px;padding:0 12px;white-space:nowrap;font-size:11px}footer .credit{font-size:clamp(10px,1.8vw,12px);letter-spacing:.15px;color:#c1dcf0}
-@media(max-height:720px){main{margin-top:12px;margin-bottom:110px;padding-top:20px;padding-bottom:24px}.logo{width:110px}.subtitle{margin-bottom:17px}}
+@media(max-height:720px){main{margin-top:12px;margin-bottom:110px;padding-top:20px;padding-bottom:24px}.logo{width:84px}.subtitle{margin-bottom:17px}}
 @media(max-height:520px){body{justify-content:flex-start}main{margin-bottom:25px}footer{position:static;margin-top:auto}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.shake{animation:none}}
 
 /* ===== Login card (logo-derived glass, tile blues) ===== */
-.l-card{width:100%;max-width:390px;margin:0 auto;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(137,237,253,.55);border-radius:24px;padding:22px 18px 14px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
+.l-card{width:100%;max-width:390px;margin:0 auto;background:linear-gradient(145deg,rgba(3,85,164,.32),rgba(1,43,102,.35) 55%,rgba(0,113,200,.28));border:1px solid rgba(255,255,255,0.18);border-radius:24px;padding:22px 18px 14px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);text-align:right}
 #login-card,#blocked-card{margin-top:12px}
 html[dir="ltr"] .l-card{text-align:left}
 html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria input,html.font-alexandria button{font-family:'Alexandria','Tajawal','Segoe UI',Tahoma,sans-serif}
@@ -92,8 +89,8 @@ body{
 }
 main{box-sizing:border-box;flex:0 1 auto;min-width:0;width:100%;max-width:430px;margin:0 auto;
   padding:clamp(24px,4.5vh,42px) clamp(17px,5vw,30px);
-  border-radius:clamp(24px,7vw,34px);overflow:hidden}
-.logo{display:block;width:clamp(102px,30vw,156px);max-width:100%;height:auto;margin-inline:auto;border-radius:23%}
+  border-radius:24px;overflow:hidden}
+.logo{display:block;width:84px;height:84px;max-width:100%;margin-inline:auto;border-radius:23%}
 h1{min-width:0;max-width:100%;font-size:clamp(29px,8.25vw,44px);line-height:1.16;
   letter-spacing:-.9px;margin:18px 0 6px;overflow-wrap:anywhere}
 .subtitle{font-size:clamp(17px,4.4vw,23px);margin:6px 0 24px}
@@ -110,7 +107,7 @@ footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
 .l-inst:hover{border-color:#02e89b}
 .l-inst:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 @media(max-width:360px){body{padding-inline:12px}main{padding-inline:16px}
-  .logo{width:112px}h1{font-size:29px}.subtitle{margin-bottom:20px}}
+  .logo{width:84px}h1{font-size:29px}.subtitle{margin-bottom:20px}}
 @media(max-height:700px){body{justify-content:flex-start}main{margin-top:16px}}
 @media(max-height:540px){body{padding-bottom:28px}footer{position:static;margin-top:20px;padding-bottom:12px}}
 </style></head>
@@ -134,7 +131,7 @@ footer .copyright{gap:6px 10px}footer .credit{font-size:11px}
   <div class="l-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون<small>افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي</small></div>
 </div>
 </main>
-<footer lang="en" dir="ltr"><div class="l-install"><a class="l-inst" id="inst-iphone" href="install/iphone.html" aria-label="Install on iPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg><span>iPhone</span></a><a class="l-inst" id="inst-android" href="install/android.html" aria-label="Download the Android app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg><span>Android</span></a></div><div class="copyright"><span>© <span class="year" id="year"></span> PharmaFlow. All Rights Reserved.</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
+<footer lang="en" dir="ltr"><div class="l-install"><a class="l-inst" id="inst-iphone" href="install/iphone.html" aria-label="Install on iPhone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" /><path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" /></svg><span>iPhone</span></a><a class="l-inst" id="inst-android" href="install/android.html" aria-label="Download the Android app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l0 6" /><path d="M20 10l0 6" /><path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" /><path d="M8 3l1 2" /><path d="M16 3l-1 2" /><path d="M9 18l0 3" /><path d="M15 18l0 3" /></svg><span>Android</span></a></div><div class="copyright"><span>PharmaFlow <span class="year" id="year"></span> ©</span><span class="version" id="version" hidden></span></div><div class="credit">Designed &amp; Developed by Dr. Ahmed Salah</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json()}).then(d=>{if(typeof d.version==='string'&&/^\d+\.\d+\.\d+$/.test(d.version)){const el=document.getElementById('version');el.textContent='v'+d.version;el.hidden=false}}).catch(()=>{});
