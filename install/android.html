@@ -63,7 +63,7 @@ footer{margin-top:18px;font-size:11px;color:#c1dcf0}
 <div class="details">PharmaFlow <b>v1.0.44</b> • <b>19.5 MB</b></div>
 <div class="dl-zone" id="dl-zone">
 <a class="install" id="dl-btn" href="https://drive.usercontent.google.com/download?id=1bXA0yo6c70H8s7-tvFGBeGLCEtwG0d9C&export=download&confirm=t"><span class="dl-label">تنزيل التطبيق للأندرويد</span><span class="battery" id="battery" hidden><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="batt-badge"><span class="batt-pct" id="batt-pct">0%</span></span></span><span class="batt-cap" id="batt-cap" hidden></span></a>
-<div class="dl-caption" id="dl-caption" hidden>جاري تجهيز ملف APK...</div>
+<div class="dl-caption" id="dl-caption" hidden>جاري تجهيز التطبيق…</div>
 <div class="dl-done" id="dl-done" hidden>✓ بدأ تنزيل ملف APK — تحقق من التنزيلات<button type="button" class="dl-reset" id="dl-reset">إعادة التحميل</button></div>
 </div>
 <button id="share-btn" class="share-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="share-label">شارك التطبيق</span></button>
@@ -76,13 +76,20 @@ footer{margin-top:18px;font-size:11px;color:#c1dcf0}
 </main>
 <footer>PharmaFlow 2026 ©</footer>
 <script>
-/* Back + stepped 10-bar battery progress (staged UI only).
-   APK-RESOLVER 30/11: the anchor href above is UNCHANGED (no-JS fallback to
-   the Drive URL). On click JS preventDefaults, runs the battery AND fetches
-   the APK as base64 from the Gateway (?action=apkFile) IN PARALLEL, then
-   decodes to a Blob and triggers the download — the page never navigates,
-   so the 3 s battery always reaches 100%. On fetch failure it falls back
-   to the Drive href. Battery timing is NOT tied to fetch progress. */
+/* Download (real-progress battery + retry chain).
+   Point 1 — the 10-bar battery is driven by REAL bytes: the direct Drive
+   fetch streams with a ReadableStream reader vs Content-Length, so the bars
+   reach 100% only when the Blob is built and the download fires. When the
+   total is unknown (Gateway base64 JSON) a slow creep caps at 90% and never
+   fakes 100% early.
+   Point 3 — primary path is a DIRECT Drive download (fetch -> Blob, CORS
+   verified: drive.usercontent.google.com sends Access-Control-Allow-Origin:*
+   and exposes Content-Length). Faster than the 32-47 s Gateway resolver.
+   Point 2 — Gateway (?action=apkFile) is the fallback, retried once after a
+   1.5 s pause; only if every attempt fails do we navigate to the Drive href
+   (white Google page) as the LAST resort so the user still has a way.
+   Point 4 — the version/size pill is filled from latest.json on load (see
+   below); the hardcoded v1.0.44 • 19.5 MB stays only as the fallback. */
 (function(){
 var btn=document.getElementById('dl-btn');
 var battery=document.getElementById('battery');
@@ -92,11 +99,12 @@ var caption=document.getElementById('dl-caption');
 var done=document.getElementById('dl-done');
 var resetBtn=document.getElementById('dl-reset');
 var backBtn=document.getElementById('back-btn');
+var details=document.querySelector('.details');
 var bars=battery.querySelectorAll('.bar');
-var timer=null,finishTimer=null,started=false;
-function cleanup(){if(timer){clearInterval(timer);timer=null;}if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}}
+var started=false,finished=false,creepTimer=null,finishTimer=null;
+function cleanup(){if(creepTimer){clearInterval(creepTimer);creepTimer=null;}if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}}
 function resetUI(){
-  cleanup();started=false;
+  cleanup();started=false;finished=false;
   btn.classList.remove('dl-active');
   btn.removeAttribute('aria-disabled');
   btn.style.pointerEvents='';
@@ -107,45 +115,108 @@ function resetUI(){
   bars.forEach(function(b){b.classList.remove('on');});
   var label=btn.querySelector('.dl-label');if(label)label.hidden=false;
 }
+function setProgress(frac){
+  if(frac<0)frac=0;if(frac>1)frac=1;
+  var lit=frac>=1?10:Math.floor(frac*10);
+  for(var i=0;i<bars.length;i++){if(i<lit)bars[i].classList.add('on');else bars[i].classList.remove('on');}
+  pct.textContent=Math.round(frac*100)+'%';
+  if(frac>=1)cap.classList.add('lit');
+}
 function startBattery(){
-  if(started)return;started=true;
+  if(started)return;started=true;finished=false;
   btn.classList.add('dl-active');
   btn.setAttribute('aria-disabled','true');
   btn.style.pointerEvents='none';
   var label=btn.querySelector('.dl-label');if(label)label.hidden=true;
-  battery.hidden=false;cap.hidden=false;
+  battery.hidden=false;cap.hidden=false;cap.classList.remove('lit');
   caption.hidden=false;
-  pct.textContent='0%';
-  var i=0;
-  timer=setInterval(function(){
-    i++;
-    if(i>10){clearInterval(timer);timer=null;return;}
-    bars[i-1].classList.add('on');
-    pct.textContent=(i*10)+'%';
-    if(i===10){
-      cap.classList.add('lit');
-      finishTimer=setTimeout(function(){
-        btn.hidden=true;caption.hidden=true;
-        done.hidden=false;
-      },600);
+  setProgress(0);
+}
+function finishBattery(){
+  if(finished)return;finished=true;
+  cleanup();
+  setProgress(1);
+  finishTimer=setTimeout(function(){
+    btn.hidden=true;caption.hidden=true;
+    done.hidden=false;
+  },600);
+}
+/* Indeterminate creep: +3% every 800 ms, capped at 90% — never fakes 100%. */
+function startCreep(){
+  if(creepTimer)return;
+  var f=0;
+  creepTimer=setInterval(function(){
+    f=Math.min(0.9,f+0.03);
+    setProgress(f);
+  },800);
+}
+function stopCreep(){if(creepTimer){clearInterval(creepTimer);creepTimer=null;}}
+function sleep(ms){return new Promise(function(res){setTimeout(res,ms);});}
+/* Stream a URL to a Blob with real byte progress. Rejects on HTTP error or empty body. */
+function fetchBlobWithProgress(url){
+  return fetch(url,{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);
+    var total=Number(r.headers.get('Content-Length'))||0;
+    if(!r.body||typeof r.body.getReader!=='function'){
+      startCreep();
+      return r.blob().then(function(b){stopCreep();if(!b.size)throw new Error('empty');return b;});
     }
-  },300);
+    var reader=r.body.getReader(),chunks=[],received=0;
+    if(!total)startCreep();
+    function pump(){return reader.read().then(function(res){
+      if(res.done){
+        stopCreep();
+        var blob=new Blob(chunks,{type:'application/vnd.android.package-archive'});
+        if(!blob.size)throw new Error('empty');
+        return blob;
+      }
+      chunks.push(res.value);received+=res.value.length;
+      if(total>0)setProgress(received/total*0.99);
+      return pump();
+    });}
+    return pump();
+  });
 }
-var APK_GATEWAY='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=apkFile';
 function apkB64ToBlob(b64){var out=[],CH=32768,i,s,u,j;for(i=0;i<b64.length;i+=CH){s=atob(b64.slice(i,i+CH));u=new Uint8Array(s.length);for(j=0;j<s.length;j++)u[j]=s.charCodeAt(j);out.push(u);}return new Blob(out,{type:'application/vnd.android.package-archive'});}
-function fetchApk(){
-  var href=btn.href;
-  fetch(APK_GATEWAY).then(function(r){return r.json();}).then(function(d){
+var APK_GATEWAY='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=apkFile';
+function fetchApkGateway(){
+  return fetch(APK_GATEWAY,{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     if(!d||!d.ok||!d.base64)throw new Error('apkFile');
-    var url=URL.createObjectURL(apkB64ToBlob(d.base64));
-    var l=document.createElement('a');l.href=url;l.download='PharmaFlow-Pharmacy.apk';
-    document.body.appendChild(l);l.click();l.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},1000);
-  }).catch(function(){window.location.href=href;});
+    return apkB64ToBlob(d.base64);
+  });
 }
-btn.addEventListener('click',function(ev){ev.preventDefault();if(started)return;startBattery();fetchApk();});
+function triggerDownload(blob){
+  var url=URL.createObjectURL(blob);
+  var l=document.createElement('a');l.href=url;l.download='PharmaFlow-Pharmacy.apk';
+  document.body.appendChild(l);l.click();l.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},60000);
+  finishBattery();
+}
+function downloadFlow(){
+  var href=btn.href;
+  return fetchBlobWithProgress(href).then(function(blob){
+    triggerDownload(blob);
+  }).catch(function(){
+    startCreep();
+    return fetchApkGateway().catch(function(){return sleep(1500).then(fetchApkGateway);}).then(function(blob){
+      stopCreep();
+      triggerDownload(blob);
+    });
+  }).catch(function(){
+    window.location.href=href;
+  });
+}
+btn.addEventListener('click',function(ev){ev.preventDefault();if(started)return;startBattery();downloadFlow();});
 resetBtn.addEventListener('click',resetUI);
 if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
+/* Point 4 — version + size from the channel (latest.json). The hardcoded
+   v1.0.44 • 19.5 MB pill above stays untouched if this fetch fails. */
+var LATEST_JSON_URL='https://drive.usercontent.google.com/download?id=1Ru8pTbjZra3XEeUe8NosoB5sL22NXRMK&export=download&confirm=t';
+fetch(LATEST_JSON_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('latest');return r.json();}).then(function(d){
+  if(!d||!d.versionName||!d.size)return;
+  details.innerHTML='PharmaFlow <b>v'+d.versionName+'</b> • <b>'+(d.size/1048576).toFixed(1)+' MB</b>';
+  if(d.apkUrl)btn.href=d.apkUrl;
+}).catch(function(){});
 })();
 /* Share (restored from live): the shared link is THIS install page — the
    install page is the consistent share target (it carries the instructions +
