@@ -211,7 +211,7 @@ resetBtn.addEventListener('click',resetUI);
 if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
 /* Point 4 — version + size from the channel (latest.json). The hardcoded
    v1.0.44 • 19.5 MB pill above stays untouched if this fetch fails. */
-var LATEST_JSON_URL='https://drive.usercontent.google.com/download?id=1Ru8pTbjZra3XEeUe8NosoB5sL22NXRMK&export=download&confirm=t';
+var LATEST_JSON_URL='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=latestJson'; // PF 351: via Gateway as real JSON — Drive usercontent serves latest.json as Content-Disposition: attachment, which iOS Safari/WebKit never hands to page script
 fetch(LATEST_JSON_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('latest');return r.json();}).then(function(d){
   if(!d||!d.versionName||!d.size)return;
   details.innerHTML='PharmaFlow <b>v'+d.versionName+'</b> • <b>'+(d.size/1048576).toFixed(1)+' MB</b>';
