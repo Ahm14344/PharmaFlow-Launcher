@@ -373,24 +373,6 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     try{localStorage.removeItem('pf_launcher_pin_v1');}catch(e){}
     editing=changeBranch;
   }
-  if(!errCode&&action!=='clear_session'&&getBranch()){
-    /* Returning user, clean open: resume without a PIN — but paint the
-       login card in its verifying state first («جارٍ التحقق…» + spinner,
-       inputs disabled) so the wait is explained instead of a blank
-       splash (user 02/12). The painted card stays on screen while the
-       browser waits for the Gateway; navigation fires after the paint
-       (double rAF, with a timeout fallback if rAF stalls). */
-    card.hidden=false;drawBranch();
-    loading=true;btn.disabled=true;pin.disabled=true;eye.disabled=true;
-    var bi2=document.getElementById('branch');if(bi2)bi2.disabled=true;
-    var cb=document.getElementById('change-branch');if(cb)cb.disabled=true;
-    btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
-    var went=false;
-    var go=function(){if(went)return;went=true;window.location.replace(GATEWAY+'?resume=1');};
-    requestAnimationFrame(function(){requestAnimationFrame(go);});
-    setTimeout(go,600);
-    return;
-  }
   card.hidden=false;drawBranch();
   if(errCode){showError(errCode);pin.value='';pin.focus();}
   /* Background prefs sync (never blocks the login): only when a branch is
