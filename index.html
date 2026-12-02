@@ -64,11 +64,8 @@ html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria inpu
 .btn svg.arr{width:22px;height:22px;flex:none;transform:scaleX(-1)}
 .btn .spin{width:22px;height:22px;flex:none;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Remember-me: small opt-in under the button. The PIN is stored obfuscated
-   (base64+XOR with the device fingerprint), never plaintext. */
-.l-remember{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;font-size:12px;font-weight:700;color:#c3f3f3;cursor:pointer;user-select:none}
-.l-remember input{width:14px;height:14px;accent-color:#02e89b;cursor:pointer;margin:0;flex:none}
-.l-remember svg{width:15px;height:15px;color:#17cdcb;flex:none}
+/* PERSISTENT LOGIN — OPTION A (02/12): the remember-me checkbox is GONE —
+   the PIN is never stored here any more (no obfuscated PIN, no checkbox). */
 /* Error: red inside the card, branch kept, PIN cleared */
 .l-err{background:#fee2e2;border:1px solid #fca5a5;color:#b91c1c;border-radius:12px;padding:11px 12px;font-size:14px;font-weight:800;line-height:1.8;text-align:center;margin-bottom:14px}
 .l-err small{display:block;font-size:12px;font-weight:700;color:#dc2626;margin-top:2px;direction:ltr}
@@ -155,7 +152,6 @@ footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px
       <button class="l-eye" id="eye" type="button" aria-label="إظهار الرمز السري" aria-pressed="false"><svg id="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
     </div></div>
     <button class="btn" id="submit-btn" type="submit"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="submit-label">دخول</span></button>
-    <label class="l-remember"><input type="checkbox" id="remember-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15l8.5-8.5"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg><span id="remember-label">حفظ كلمة السر</span></label>
   </form>
 </div>
 <div class="l-card" id="blocked-card" hidden>
@@ -180,8 +176,8 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
      -> {"lang":"ar"|"en","font":"tajawal"|"alexandria"}. Every user-visible
      string lives here, ar + en. Default ar + Tajawal. */
   var I18N={
-  ar:{branchLabel:'رقم الصيدلية',pinLabel:'الرمز السري (PIN)',pinAria:'الرمز السري',eyeShow:'إظهار الرمز السري',eyeHide:'إخفاء الرمز السري',login:'دخول',loading:'جارٍ التحقق…',remember:'حفظ كلمة السر',barPrefix:'صيدلية:',change:'تغيير',save:'حفظ',blockedMain:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',blockedSmall:'افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي',installIphone:'تثبيت على iPhone',installAndroid:'تنزيل تطبيق Android',errFallback:'تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى',errors:{pin_wrong:'الرمز السري (PIN) غير صحيح — تحقق وحاول مرة أخرى',pin_missing:'أدخل الرمز السري (PIN) ثم حاول مرة أخرى',branch_invalid:'رقم الصيدلية غير صحيح — تحقق وحاول مرة أخرى',session_expired:'انتهت الجلسة — أدخل الرمز السري مرة أخرى',missing_credentials:'بيانات الدخول ناقصة — أعد المحاولة',locked:'تم إيقاف هذه الصيدلية مؤقتًا بعد عدة محاولات خاطئة — حاول بعد 10 دقائق',forbidden:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',server_error:'تعذّر التحقق الآن — حاول مرة أخرى بعد قليل'}},
-  en:{branchLabel:'Pharmacy number',pinLabel:'PIN',pinAria:'PIN',eyeShow:'Show PIN',eyeHide:'Hide PIN',login:'Login',loading:'Verifying…',remember:'Remember password',barPrefix:'Pharmacy:',change:'Change',save:'Save',blockedMain:'Sign-in is limited to the PharmaFlow app and the iPhone profile',blockedSmall:'Open the app from the phone’s home-screen icon — sign-in is not possible from a regular browser',installIphone:'Install on iPhone',installAndroid:'Download the Android app',errFallback:'Couldn’t sign in — please check your details and try again',errors:{pin_wrong:'Incorrect PIN — please check and try again',pin_missing:'Enter your PIN and try again',branch_invalid:'Incorrect pharmacy number — please check and try again',session_expired:'Session expired — please enter your PIN again',missing_credentials:'Login details are incomplete — please try again',locked:'This pharmacy is temporarily locked after several wrong attempts — try again in 10 minutes',forbidden:'Sign-in is limited to the PharmaFlow app and the iPhone profile',server_error:'Verification is unavailable right now — please try again shortly'}}
+  ar:{branchLabel:'رقم الصيدلية',pinLabel:'الرمز السري (PIN)',pinAria:'الرمز السري',eyeShow:'إظهار الرمز السري',eyeHide:'إخفاء الرمز السري',login:'دخول',loading:'جارٍ التحقق…',barPrefix:'صيدلية:',change:'تغيير',save:'حفظ',blockedMain:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',blockedSmall:'افتح التطبيق من أيقونة الهاتف — لا يمكن الدخول من المتصفح العادي',installIphone:'تثبيت على iPhone',installAndroid:'تنزيل تطبيق Android',errFallback:'تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى',errors:{pin_wrong:'الرمز السري (PIN) غير صحيح — تحقق وحاول مرة أخرى',pin_missing:'أدخل الرمز السري (PIN) ثم حاول مرة أخرى',branch_invalid:'رقم الصيدلية غير صحيح — تحقق وحاول مرة أخرى',session_expired:'انتهت الجلسة — أدخل الرمز السري مرة أخرى',missing_credentials:'بيانات الدخول ناقصة — أعد المحاولة',locked:'تم إيقاف هذه الصيدلية مؤقتًا بعد عدة محاولات خاطئة — حاول بعد 10 دقائق',forbidden:'الدخول مقتصر على تطبيق PharmaFlow وبروفايل الآيفون',server_error:'تعذّر التحقق الآن — حاول مرة أخرى بعد قليل'}},
+  en:{branchLabel:'Pharmacy number',pinLabel:'PIN',pinAria:'PIN',eyeShow:'Show PIN',eyeHide:'Hide PIN',login:'Login',loading:'Verifying…',barPrefix:'Pharmacy:',change:'Change',save:'Save',blockedMain:'Sign-in is limited to the PharmaFlow app and the iPhone profile',blockedSmall:'Open the app from the phone’s home-screen icon — sign-in is not possible from a regular browser',installIphone:'Install on iPhone',installAndroid:'Download the Android app',errFallback:'Couldn’t sign in — please check your details and try again',errors:{pin_wrong:'Incorrect PIN — please check and try again',pin_missing:'Enter your PIN and try again',branch_invalid:'Incorrect pharmacy number — please check and try again',session_expired:'Session expired — please enter your PIN again',missing_credentials:'Login details are incomplete — please try again',locked:'This pharmacy is temporarily locked after several wrong attempts — try again in 10 minutes',forbidden:'Sign-in is limited to the PharmaFlow app and the iPhone profile',server_error:'Verification is unavailable right now — please try again shortly'}}
   };
   var curPrefs={lang:'ar',font:'tajawal'};
   function T(k){var d=I18N[curPrefs.lang]||I18N.ar;return (d[k]!==undefined?d[k]:I18N.ar[k]);}
@@ -201,7 +197,6 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     pin.setAttribute('aria-label',T('pinAria'));
     eye.setAttribute('aria-label',(pin.type==='password')?T('eyeShow'):T('eyeHide'));
     if(!loading&&btnLabel)btnLabel.textContent=T('login');
-    var rem=document.getElementById('remember-label');if(rem)rem.textContent=T('remember');
     var ii=document.getElementById('inst-iphone');if(ii)ii.setAttribute('aria-label',T('installIphone'));
     var ia=document.getElementById('inst-android');if(ia)ia.setAttribute('aria-label',T('installAndroid'));
     var note=document.querySelector('#blocked-card .l-note');
@@ -241,15 +236,13 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   function digits(v){return (v||'').replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x660);}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x6F0);}).replace(/[^0-9]/g,'');}
   function getBranch(){try{return digits(localStorage.getItem(BRANCH_KEY)||'');}catch(e){return '';}}
   function setBranch(v){try{if(v)localStorage.setItem(BRANCH_KEY,v);else localStorage.removeItem(BRANCH_KEY);}catch(e){}}
-  var PIN_KEY='pf_launcher_pin_v1';
-  /* Remember-me: PIN stored obfuscated (base64 + XOR with the device
-     fingerprint), never plaintext, tied to the saved branch. */
-  function xorStr(s,k){var o='';for(var i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^k.charCodeAt(i%k.length));return o;}
-  function obfPin(p){try{return btoa(unescape(encodeURIComponent(xorStr(p,getDeviceId()))));}catch(e){return '';}}
-  function deobfPin(v){try{return xorStr(decodeURIComponent(escape(atob(v))),getDeviceId());}catch(e){return '';}}
-  function savePin(b,p){try{var o=obfPin(p);if(o)localStorage.setItem(PIN_KEY,JSON.stringify({b:b,p:o}));}catch(e){}}
-  function loadPin(){try{var raw=localStorage.getItem(PIN_KEY);if(!raw)return null;var o=JSON.parse(raw);if(!o||typeof o.p!=='string')return null;var d=deobfPin(o.p);if(!/^\d{1,12}$/.test(d))return null;return {b:o.b,p:d};}catch(e){return null;}}
-  function clearPin(){try{localStorage.removeItem(PIN_KEY);}catch(e){}}
+  /* PERSISTENT LOGIN — OPTION A (02/12): the PIN is NEVER stored here any
+     more. The old obfuscated-PIN store (pf_launcher_pin_v1, base64+XOR)
+     is deleted outright — savePin/loadPin/clearPin/obfPin/deobfPin are
+     gone. Only the branch number is kept (BRANCH_KEY). A stale
+     pf_launcher_pin_v1 value from an older Launcher is removed on a
+     clear_session open (see the init block). getDeviceId() stays: it
+     feeds the ?dev= parameter of the login redirect. */
   function errText(code){var d=I18N[curPrefs.lang]||I18N.ar;if(d.errors&&d.errors[code])return d.errors[code];if(I18N.ar.errors[code])return I18N.ar.errors[code];return d.errFallback||I18N.ar.errFallback;}
 
   /* Stable device fingerprint (first-party, persistent, one per device). */
@@ -285,18 +278,16 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   }
   function drawBranch(){
     var b=getBranch();
-    var saved=loadPin();
-    /* Saved branch: FIXED bar («صيدلية: X تغيير»), never an editable input
+    /* PERSISTENT LOGIN — OPTION A (02/12): no saved PIN any more.
+       Saved branch: FIXED bar («صيدلية: X تغيير»), never an editable input
        on open — an editable branch input pulls the iOS keyboard up on
-       every open. The PIN (if saved for this branch) is pre-filled masked
-       and the user just presses «دخول». Tapping «تغيير» reveals the
-       editable «رقم الصيدلية» field. First registration (no saved branch)
-       shows the editable field. No input is focused on open. */
-    var prefilled=!!(b&&saved&&saved.b===b);
+       every open. Tapping «تغيير» reveals the editable «رقم الصيدلية»
+       field. First registration (no saved branch) shows the editable
+       field. No input is focused on open. */
     if(b&&!editing){
       branchArea.innerHTML='<div class="l-mine"><span>'+T('barPrefix')+'</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">'+T('change')+'</button></div>'
         +'<input id="branch" type="hidden" value="'+b+'">';
-      document.getElementById('change-branch').onclick=function(){clearPin();pin.value='';editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
+      document.getElementById('change-branch').onclick=function(){pin.value='';editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
     }else{
       branchArea.innerHTML=editing
         ?'<div class="l-field"><div class="l-editrow"><div class="l-ctl">'
@@ -307,15 +298,15 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
       var inp=document.getElementById('branch');
       inp.oninput=function(){
         var v=digits(inp.value).slice(0,6);if(inp.value!==v)inp.value=v;
-        /* Branch edited: a stale PIN from the old branch must never be
-           submitted for the new one — clear the PIN field + saved PIN. */
-        if(prefilled&&v!==b){pin.value='';clearPin();prefilled=false;}
+        /* Branch edited: a PIN typed for the old branch must never be
+           submitted for the new one — clear the PIN field. */
+        if(v!==b)pin.value='';
       };
       inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(editing){document.getElementById('save-branch').click();}else{pin.focus();}}};
       var save=document.getElementById('save-branch');
       if(save)save.onclick=function(){
         var v=digits(inp.value);
-        if(/^\d{3,6}$/.test(v)){setBranch(v);clearPin();editing=false;hideError();drawBranch();pin.focus();}
+        if(/^\d{3,6}$/.test(v)){setBranch(v);editing=false;hideError();drawBranch();pin.focus();}
         else{showError('branch_invalid');inp.focus();}
       };
     }
@@ -342,9 +333,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     var p=digits(pin.value);
     if(!/^\d{3,6}$/.test(b)){showError('branch_invalid');return;}
     if(!p){showError('pin_missing');pin.focus();return;}
-    setBranch(b);
-    var rem=document.getElementById('remember-pin');
-    if(rem){if(rem.checked)savePin(b,p);else clearPin();}
+    setBranch(b); /* branch only — the PIN is never stored (option A) */
     loading=true;btn.disabled=true;pin.disabled=true;
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
@@ -353,36 +342,44 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     window.location.replace(url);
   });
 
-  /* No auto-submit: a saved branch + saved PIN only pre-fills the PIN —
-     the user presses «دخول» himself (see the init block below). */
+  /* PERSISTENT LOGIN — OPTION A (02/12): no saved PIN, no auto-submit of
+     the form. A clean open with a stored branch bounces straight to the
+     Portal resume check (?resume=1) — the Portal decides from its own
+     stored token (this origin cannot read it). A ?err=, ?action=
+     clear_session or &change_branch=1 open shows the form instead (loop
+     protection: an expired Portal session returns here with
+     ?err=session_expired, and must NOT bounce back). */
 
   /* Prefs (lang+font) from the last-known cache apply BEFORE first paint —
      the login form renders immediately, never waiting on the network. */
   var cachedPrefs=loadPrefs();if(cachedPrefs)applyPrefs(cachedPrefs);
 
   /* Gate + ?err= handling. The error never clears the entered branch.
-     A ?err= redirect means the PIN was rejected, so the saved PIN is
-     cleared — otherwise it would be pre-filled again for re-submit. */
+     (No PIN is stored any more, so a rejected PIN cannot be pre-filled
+     again — the field just stays empty.) */
   var params=new URLSearchParams(location.search);
   var errCode=params.get('err');
+  var action=params.get('action');
+  var changeBranch=params.get('change_branch')==='1';
   /* BROWSER LOGIN (Option A, 30/11): the PIN form shows in a regular browser
      too — browser users log in with branch + PIN only, no Google account.
      The blocked card stays hidden (its markup is kept for the ?err= text
      path in applyPrefs); the install links live in the footer. */
-  card.hidden=false;drawBranch();
-  if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
-  else{
-    /* Saved branch + saved PIN: the bar shows «صيدلية: X» (fixed, not
-       editable) and the PIN is pre-filled masked with remember-me
-       checked — the user presses «دخول» himself. No auto-submit,
-       no spinner on open, no focus (no keyboard). */
-    var saved=loadPin(),b=getBranch();
-    if(saved&&b&&saved.b===b){
-      pin.value=saved.p;
-      var rem=document.getElementById('remember-pin');
-      if(rem)rem.checked=true;
-    }
+  if(action==='clear_session'){
+    /* The Portal logged out / changed branch: clear this origin's stored
+       branch and any legacy PIN remnant, then show a fresh form.
+       change_branch=1 opens the branch field editable. */
+    setBranch('');
+    try{localStorage.removeItem('pf_launcher_pin_v1');}catch(e){}
+    editing=changeBranch;
   }
+  if(!errCode&&action!=='clear_session'&&getBranch()){
+    /* Returning user, clean open: resume — no form, no PIN, no spinner. */
+    window.location.replace(GATEWAY+'?resume=1');
+    return;
+  }
+  card.hidden=false;drawBranch();
+  if(errCode){showError(errCode);pin.value='';pin.focus();}
   /* Background prefs sync (never blocks the login): only when a branch is
      saved. A failed fetch leaves the cached/default rendering untouched. */
   var savedB=getBranch();if(savedB)fetchPrefs(savedB);

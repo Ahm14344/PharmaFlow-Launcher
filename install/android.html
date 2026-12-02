@@ -60,7 +60,8 @@ footer{margin-top:18px;font-size:11px;color:#c1dcf0}
 <div class="top-row"><a id="back-btn" class="back-btn" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>رجوع</a></div>
 <img class="logo" src="../pharmaflow-icon-180.png" alt="PharmaFlow">
 <h1>PharmaFlow</h1>
-<div class="details">PharmaFlow <b>v1.0.44</b> • <b>19.5 MB</b></div>
+<div class="details">PharmaFlow <b>v1.0.68</b> • <b>21.8 MB</b></div>
+<script>try{var _pfPill=JSON.parse(localStorage.getItem('pf_latest_pill')||'null');if(_pfPill&&_pfPill.v&&_pfPill.s){document.querySelector('.details').innerHTML='PharmaFlow <b>v'+_pfPill.v+'</b> • <b>'+_pfPill.s+' MB</b>';}}catch(e){}</script>
 <div class="dl-zone" id="dl-zone">
 <a class="install" id="dl-btn" href="https://drive.usercontent.google.com/download?id=1bXA0yo6c70H8s7-tvFGBeGLCEtwG0d9C&export=download&confirm=t"><span class="dl-label">تنزيل التطبيق للأندرويد</span><span class="battery" id="battery" hidden><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="batt-badge"><span class="batt-pct" id="batt-pct">0%</span></span></span><span class="batt-cap" id="batt-cap" hidden></span></a>
 <div class="dl-caption" id="dl-caption" hidden>جاري تجهيز التطبيق…</div>
@@ -89,7 +90,9 @@ footer{margin-top:18px;font-size:11px;color:#c1dcf0}
    1.5 s pause; only if every attempt fails do we navigate to the Drive href
    (white Google page) as the LAST resort so the user still has a way.
    Point 4 — the version/size pill is filled from latest.json on load (see
-   below); the hardcoded v1.0.44 • 19.5 MB stays only as the fallback. */
+   below); the hardcoded v1.0.68 • 21.8 MB is only the first-paint fallback,
+   and the last fetched value is cached (localStorage pf_latest_pill) so
+   repeat visits paint instantly instead of waiting on the Gateway. */
 (function(){
 var btn=document.getElementById('dl-btn');
 var battery=document.getElementById('battery');
@@ -209,12 +212,15 @@ function downloadFlow(){
 btn.addEventListener('click',function(ev){ev.preventDefault();if(started)return;startBattery();downloadFlow();});
 resetBtn.addEventListener('click',resetUI);
 if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
-/* Point 4 — version + size from the channel (latest.json). The hardcoded
-   v1.0.44 • 19.5 MB pill above stays untouched if this fetch fails. */
+/* Point 4 — version + size from the channel (latest.json). The pill already
+   shows the cached value (or the hardcoded v1.0.68 • 21.8 MB fallback); this
+   fetch refreshes it silently and re-caches. A failed fetch leaves the pill
+   untouched. */
 var LATEST_JSON_URL='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=latestJson'; // PF 351: via Gateway as real JSON — Drive usercontent serves latest.json as Content-Disposition: attachment, which iOS Safari/WebKit never hands to page script
 fetch(LATEST_JSON_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('latest');return r.json();}).then(function(d){
   if(!d||!d.versionName||!d.size)return;
   details.innerHTML='PharmaFlow <b>v'+d.versionName+'</b> • <b>'+(d.size/1048576).toFixed(1)+' MB</b>';
+  try{localStorage.setItem('pf_latest_pill',JSON.stringify({v:d.versionName,s:(d.size/1048576).toFixed(1)}));}catch(e){}
   if(d.apkUrl)btn.href=d.apkUrl;
 }).catch(function(){});
 })();
