@@ -104,7 +104,7 @@ var resetBtn=document.getElementById('dl-reset');
 var backBtn=document.getElementById('back-btn');
 var details=document.querySelector('.details');
 var bars=battery.querySelectorAll('.bar');
-var started=false,finished=false,creepTimer=null,finishTimer=null;
+var started=false,finished=false,creepTimer=null,finishTimer=null,latestReady=null;
 function cleanup(){if(creepTimer){clearInterval(creepTimer);creepTimer=null;}if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}}
 function resetUI(){
   cleanup();started=false;finished=false;
@@ -196,6 +196,11 @@ function triggerDownload(blob){
   finishBattery();
 }
 function downloadFlow(){
+  /* Automatic channel: wait for latest.json (max 3 s) so the APK link is
+     always the current release, never the hardcoded fallback, unless the
+     channel is unreachable — then the fallback href is used. */
+  var gate=latestReady?Promise.race([latestReady,sleep(3000)]):Promise.resolve();
+  return gate.then(function(){
   var href=btn.href;
   return fetchBlobWithProgress(href).then(function(blob){
     triggerDownload(blob);
@@ -208,6 +213,7 @@ function downloadFlow(){
   }).catch(function(){
     window.location.href=href;
   });
+  });
 }
 btn.addEventListener('click',function(ev){ev.preventDefault();if(started)return;startBattery();downloadFlow();});
 resetBtn.addEventListener('click',resetUI);
@@ -217,7 +223,7 @@ if(backBtn)backBtn.addEventListener('click',function(){cleanup();resetUI();});
    fetch refreshes it silently and re-caches. A failed fetch leaves the pill
    untouched. */
 var LATEST_JSON_URL='https://script.google.com/macros/s/AKfycbw0SFHZ0uqshL4N9IjQuMHmSingzmgSDp3j6aqJJkinpLu2Pggf9wa1mpbPzw8M1V3C5A/exec?action=latestJson'; // PF 351: via Gateway as real JSON — Drive usercontent serves latest.json as Content-Disposition: attachment, which iOS Safari/WebKit never hands to page script
-fetch(LATEST_JSON_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('latest');return r.json();}).then(function(d){
+latestReady=fetch(LATEST_JSON_URL,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('latest');return r.json();}).then(function(d){
   if(!d||!d.versionName||!d.size)return;
   details.innerHTML='PharmaFlow <b>v'+d.versionName+'</b> • <b>'+(d.size/1048576).toFixed(1)+' MB</b>';
   try{localStorage.setItem('pf_latest_pill',JSON.stringify({v:d.versionName,s:(d.size/1048576).toFixed(1)}));}catch(e){}
