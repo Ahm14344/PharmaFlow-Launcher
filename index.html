@@ -383,7 +383,8 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   /* SPEED-VIDEO 09/12: warm the Gateway connection + prefs BEFORE the
      saved-PIN auto-submit navigates, so the fetch cannot compete with
      or be cancelled by the login navigation. */
-  var _warmB=getBranch();if(_warmB)fetchPrefs(_warmB);
+  var _warmB=getBranch(),_savedWarm=loadPin();
+  if(_warmB&&!(_savedWarm&&_savedWarm.b===_warmB&&!errCode))fetchPrefs(_warmB); /* VIDEO-FIX: prefs fetch must not compete with saved-PIN login execution */
   if(errCode){clearPin();showError(errCode);pin.value='';pin.focus();}
   else{
     /* Saved branch + saved PIN: pre-fill masked, keep remember-me
