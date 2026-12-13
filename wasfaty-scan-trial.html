@@ -1,0 +1,100 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجربة مسح باركود فاتورة وصفتي</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#0b2b3a;color:#123}
+.phone{width:360px;min-height:640px;margin:0 auto;background:#f4fbfc;padding:14px}
+.mark{background:#b45309;color:#fff;text-align:center;font-weight:900;border-radius:10px;padding:6px;margin-bottom:12px}
+h1{font-size:20px;margin:4px 0 12px;color:#155e75}
+.gate{background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:17px;padding:10px 12px}
+.title{font-weight:900;color:#155e75;margin-bottom:8px}.title span{font-size:12.5px;color:#0e7490}
+.row{display:flex;gap:8px}input{flex:1;min-width:0;height:52px;border:2.5px solid #0e7490;border-radius:15px;font-size:20px;text-align:center}
+.scan{width:52px;height:52px;flex:none;border-radius:15px;border:2.5px solid #0e7490;background:#fff;color:#0e7490;display:grid;place-items:center;cursor:pointer}
+.save{width:104px;height:52px;flex:none;border:0;border-radius:15px;background:#059669;color:#fff;font-weight:900;font-size:18px;cursor:pointer}
+.err{color:#b91c1c;text-align:center;min-height:22px;font-weight:700;margin-top:6px}
+.coupon{margin-top:16px;background:#fff;border:2px dashed #0e7490;border-radius:18px;padding:16px;text-align:center}
+.qr{width:180px;height:180px;margin:8px auto;background:
+ repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/36px 36px;border:14px solid #fff;outline:2px solid #ddd}
+.hidden{display:none}.note{font-size:13px;color:#475569;line-height:1.7}
+.scanner{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.scanner[hidden]{display:none}.scanner video{width:92vw;max-width:430px;max-height:62vh;border:3px solid #22d3ee;border-radius:18px}
+.scanner p{color:#fff;font-weight:800}.scanner button{background:#0e7490;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-weight:900}
+</style></head><body><div class="phone">
+<div class="mark">نسخة تجريبية — مسح باركود فاتورة وصفتي — ليست النسخة الحية</div>
+<h1>كوبونات وصفتي</h1>
+<div class="gate"><div class="title">رقم الفاتورة <span>— امسح الباركود أو اكتبه، والحفظ يُظهر الكوبون</span></div>
+<div class="row">
+<input id="inv" dir="ltr" inputmode="numeric" placeholder="رقم الفاتورة" aria-label="رقم الفاتورة">
+<button class="scan" id="scanBtn" aria-label="مسح باركود الفاتورة"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></button>
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+<button class="save" id="saveBtn">حفظ</button></div>
+<div class="err" id="err"></div></div>
+<div class="coupon hidden" id="coupon"><b>خصم 30 ريال لعملاء وصفتي — كوبون تجريبي</b><div class="qr"></div>
+<div dir="ltr" style="font-weight:900">WS30SR••••••</div><div id="linked"></div></div>
+<p class="note">اضغط أيقونة المسح ووجّه الكاميرا لباركود الفاتورة: يُكتب الرقم تلقائيًا ويُحفظ فورًا فيظهر الكوبون. الإدخال اليدوي باقٍ كما هو.</p>
+</div>
+<div class="scanner" id="scanner" hidden><p>وجّه الكاميرا لباركود الفاتورة</p><video id="video" playsinline muted></video><button id="cancel">إلغاء</button></div>
+<script>
+let stream=null,iv=null;
+const $=id=>document.getElementById(id);
+function norm(r){return String(r||'').trim().toUpperCase().replace(/\s+/g,'')
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+function accept(raw){let v=norm(raw);const m=v.match(/[0-9]{6,20}/);
+ if(m&&/^[0-9]{6,20}$/.test(m[0])&&m[0].length===v.replace(/[^0-9]/g,'').length)v=m[0];
+ if(!/^[0-9]{6,20}$/.test(v)){$('err').textContent='لم يُقرأ رقم فاتورة صحيح — أعد المسح أو أدخله يدويًا.';return false;}
+ $('inv').value=v;$('err').textContent='';try{navigator.vibrate&&navigator.vibrate([12,20,12]);}catch(e){}
+ save();return true;}
+function save(){const v=norm($('inv').value);
+ if(!/^[0-9]{6,20}$/.test(v)){$('err').textContent='أدخل رقم فاتورة صحيحًا (6–20 رقمًا).';return;}
+ $('err').textContent='';$('coupon').classList.remove('hidden');
+ $('linked').textContent='فاتورة '+v+' — جاهز للاستخدام';}
+function stop(){if(iv)clearInterval(iv);iv=null;
+ if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('scanner').hidden=true;}
+$('cancel').onclick=stop;$('saveBtn').onclick=save;
+let zxingControls=null;
+function stopZxing(){try{zxingControls&&zxingControls.stop();}catch(e){}zxingControls=null;}
+const _stop=stop;stop=function(){stopZxing();_stop();};
+function loadZxing(cb){if(window.ZXing)return cb(true);
+ const sc=document.createElement('script');
+ sc.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
+ sc.onload=()=>cb(true);sc.onerror=()=>cb(false);document.head.appendChild(sc);}
+$('scanBtn').onclick=async()=>{
+ $('err').textContent='';
+ if(window.BarcodeDetector&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  let det;try{det=new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','itf','qr_code']});}
+  catch(e){det=null;}
+  if(det){$('scanner').hidden=false;
+   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});}
+   catch(e){stop();$('file').click();return;}
+   $('video').srcObject=stream;await $('video').play().catch(()=>{});let tries=0;
+   iv=setInterval(async()=>{if(++tries>300){stop();$('err').textContent='لم تتم القراءة — أعد المحاولة أو أدخل الرقم يدويًا.';return;}
+    try{const codes=await det.detect($('video'));
+     if(codes&&codes.length){const v=codes[0].rawValue;stop();accept(v);}}catch(e){}},80);
+   return;}}
+ // iPhone Safari: live camera via ZXing, loaded only on scan tap
+ loadZxing(ok=>{if(!ok||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('file').click();return;}
+  $('scanner').hidden=false;
+  try{const reader=new ZXing.BrowserMultiFormatReader();
+   reader.decodeFromConstraints({video:{facingMode:'environment'}},$('video'),
+    (result,error,controls)=>{zxingControls=controls;
+     if(result){const v=result.getText();stop();accept(v);}})
+    .then(c=>{zxingControls=c;})
+    .catch(()=>{stop();$('file').click();});
+  }catch(e){stop();$('file').click();}});};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const done=v=>{if(!accept(v))$('err').textContent='لم يُقرأ الباركود من الصورة — قرّب الكاميرا أو أدخل الرقم يدويًا.';};
+ if(window.BarcodeDetector&&window.createImageBitmap){
+  try{const bmp=await createImageBitmap(f);
+   const codes=await new BarcodeDetector({formats:['code_128','code_39','ean_13','ean_8','itf','qr_code']}).detect(bmp);
+   done(codes&&codes.length?codes[0].rawValue:'');return;}catch(e){}}
+ zxing(f,done);};
+function zxing(file,done){const run=()=>{try{const r=new ZXing.BrowserMultiFormatReader();
+  const u=URL.createObjectURL(file);
+  r.decodeFromImageUrl(u).then(x=>{URL.revokeObjectURL(u);done(x?x.getText():'');})
+   .catch(()=>{URL.revokeObjectURL(u);done('');});}catch(e){done('');}};
+ if(window.ZXing)return run();
+ const s=document.createElement('script');
+ s.src='https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
+ s.onload=run;s.onerror=()=>done('');document.head.appendChild(s);}
+window.__accept=accept;
+</script></body></html>
