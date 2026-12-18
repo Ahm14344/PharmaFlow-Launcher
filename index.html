@@ -296,7 +296,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   function branchInputHTML(val){
     return '<div class="l-field"><div class="l-ctl">'
       +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
-      +'<input id="pharmacy" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+val+'" aria-label="'+T('branchLabel')+'">'
+      +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+val+'" aria-label="'+T('branchLabel')+'">'
       +'</div></div>';
   }
   function drawBranch(){
@@ -311,13 +311,13 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     var prefilled=!!(b&&saved&&saved.b===b);
     if(b&&!editing){
       branchArea.innerHTML='<div class="l-mine"><span>'+T('barPrefix')+'</span><b>'+b+'</b><button class="l-change" id="change-branch" type="button">'+T('change')+'</button></div>'
-        +'<input id="pharmacy" type="hidden" value="'+b+'">';
+        +'<input id="branch" type="hidden" value="'+b+'">';
       document.getElementById('change-branch').onclick=function(){clearPin();pin.value='';editing=true;drawBranch();var i=document.getElementById('branch');if(i){i.focus();i.select();}};
     }else{
       branchArea.innerHTML=editing
         ?'<div class="l-field"><div class="l-editrow"><div class="l-ctl">'
           +'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M12 10h.01"/></svg>'
-          +'<input id="pharmacy" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+b+'" aria-label="'+T('branchLabel')+'">'
+          +'<input id="branch" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]*" lang="en" dir="ltr" placeholder="'+T('branchLabel')+'" value="'+b+'" aria-label="'+T('branchLabel')+'">'
           +'</div><button class="l-save" id="save-branch" type="button">'+T('save')+'</button></div></div>'
         :branchInputHTML(b);
       var inp=document.getElementById('branch');
