@@ -1,7 +1,7 @@
 {
   "name": "PharmaFlow",
   "short_name": "PharmaFlow",
-  "start_url": "./?v=6.5.38",
+  "start_url": "./?v=6.5.39",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101b2d",
