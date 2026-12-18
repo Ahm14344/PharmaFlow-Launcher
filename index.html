@@ -143,7 +143,12 @@ h1{margin-top:clamp(8px,1.5vh,18px);margin-bottom:clamp(2px,.5vh,6px)}
 .btn{margin-top:clamp(10px,1.5vh,16px)}
 footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px,1vh,10px) 10px 0}
 </style></head>
-<body><iframe id="pfFrame" name="pfFrame" title="PharmaFlow" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:98;background:#101b2d;opacity:0;pointer-events:none" hidden></iframe><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
+<body><!-- BOTTOM-BLUE FIX 18/12: height:100% resolves against the iOS standalone
+     initial containing block, which stops above the home-indicator safe
+     area, so the blue launcher gradient showed as an extra strip under the
+     page's bottom nav (day + night). 100lvh = full screen incl. safe areas;
+     the page nav (bottom:0 + safe-area padding) then sits flush with the
+     screen bottom. Fallbacks keep older engines on 100%/100dvh. --><iframe id="pfFrame" name="pfFrame" title="PharmaFlow" style="position:fixed;top:0;left:0;right:0;width:100%;height:100%;height:100dvh;height:100lvh;min-height:100lvh;border:0;z-index:98;background:#101b2d;opacity:0;pointer-events:none" hidden></iframe><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
 <noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق — Enable JavaScript to sign in to the app</div></noscript>
 <div class="l-card" id="login-card" hidden>
   <form id="login-form" novalidate>
