@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.33">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.34">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -143,9 +143,8 @@ h1{margin-top:clamp(8px,1.5vh,18px);margin-bottom:clamp(2px,.5vh,6px)}
 .btn{margin-top:clamp(10px,1.5vh,16px)}
 footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px,1vh,10px) 10px 0}
 </style><style>/* Claude bottom fix: gap below iframe matches page, never blue */
-html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:none!important}
-@media (prefers-color-scheme:dark){html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:none!important}}
-@media (prefers-color-scheme:light){html.pf-open,html.pf-open body{background-color:#eef4f8!important;background-image:none!important}}
+@media (prefers-color-scheme:dark){html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
+@media (prefers-color-scheme:light){html.pf-open,html.pf-open body{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 #pfFrame{bottom:calc(-1 * env(safe-area-inset-bottom,0px))!important;height:calc(100lvh + env(safe-area-inset-bottom,0px))!important;min-height:calc(100lvh + env(safe-area-inset-bottom,0px))!important}
 </style></head>
 <body><!-- BOTTOM-BLUE FIX 18/12: height:100% resolves against the iOS standalone
@@ -424,7 +423,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.33',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.34',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
