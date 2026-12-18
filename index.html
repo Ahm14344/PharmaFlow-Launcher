@@ -155,7 +155,7 @@ footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px
 #pfShellHome .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:10px;font-weight:800}
 #pfShellHome .nav{position:absolute;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;background:#fff;border:1px solid #e2e8f0;border-radius:26px;padding:12px 4px;font-size:11px;font-weight:800;color:#64748b}
 #pfShellHome .nav b{color:#047857}
-#pfFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:98;background:#101b2d}
+#pfFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:98;background:#101b2d;opacity:0;pointer-events:none;transition:opacity .18s}
 #pfFrame[hidden]{display:none}
 @media(prefers-color-scheme:dark){#pfShellHome{background:#101b2d;color:#f1f5f9}#pfShellHome p,#pfShellHome .stat span{color:#94a3b8}
 #pfShellHome .stat,#pfShellHome .card,#pfShellHome .nav{background:#16263d;border-color:#243b5c;color:#f1f5f9}}
@@ -369,13 +369,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     loading=true;btn.disabled=true;pin.disabled=true;
     /* VIDEO-FIX: instant shell Home + status-bar colour; verification
        continues in the background navigation — never a white screen. */
-    try{var _sh=document.getElementById('pfShellHome');if(_sh){_sh.hidden=false;_sh.style.opacity='1';
-      var _st=document.getElementById('pfShellTitle');if(_st)_st.textContent='صيدلية '+b;
-      var _snap=null;try{_snap=JSON.parse(localStorage.getItem('pf_launcher_home_v1')||'null');}catch(e){}
-      var _stats=(_snap&&_snap.branch===b&&Array.isArray(_snap.stats)&&_snap.stats.length)?_snap.stats:[{v:'—',l:'طلبات'},{v:'—',l:'نواقص'},{v:'—',l:'تحويلات'}];
-      var _row=document.getElementById('pfShellStats');if(_row){_row.innerHTML='';_stats.slice(0,3).forEach(function(x){var d=document.createElement('div');d.className='stat';var bb=document.createElement('b');bb.textContent=String(x.v||'—').slice(0,12);var sp=document.createElement('span');sp.textContent=String(x.l||'').slice(0,24);d.appendChild(bb);d.appendChild(sp);_row.appendChild(d);});}
-      var _tc=document.getElementById('pfShellTheme');
-      if(_tc)_tc.setAttribute('content',window.matchMedia('(prefers-color-scheme: dark)').matches?'#101b2d':'#f8fafc');}}catch(e){}
+    /* LOGIN-VERIFY 18/12: card stays «جارٍ التحقق…», page loads in hidden frame, no home skeleton, no white. */
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
@@ -454,8 +448,7 @@ window.addEventListener('message',function(ev){
   if(d.type==='pf-ready'){
     window.__pfShellReady=true;if(window.__pfShellTimer)clearTimeout(window.__pfShellTimer);
     try{if(d.branch&&d.branch===window.__pfShellBranch&&Array.isArray(d.stats))localStorage.setItem('pf_launcher_home_v1',JSON.stringify({branch:d.branch,stats:d.stats.slice(0,3)}));}catch(e){}
-    var sh=document.getElementById('pfShellHome');
-    if(sh){sh.style.opacity='0';setTimeout(function(){sh.hidden=true;},190);}
+    fr.style.opacity='1';fr.style.pointerEvents='auto';var sh=document.getElementById('pfShellHome');if(sh)sh.hidden=true;
   }else if(d.type==='pf-login-error'){
     if(window.__pfShellTimer)clearTimeout(window.__pfShellTimer);
     var sh2=document.getElementById('pfShellHome');if(sh2)sh2.hidden=true;
