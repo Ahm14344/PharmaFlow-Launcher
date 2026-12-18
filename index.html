@@ -205,12 +205,17 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.46',displayVersion:'11.03'};
-  var checking=false;
+  var EMBEDDED={version:'6.5.47',displayVersion:'11.04'};
+  var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
-    if(checking)return;checking=true;
-    fetch('./version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('unavailable');return r.json();}).then(function(d){
+    if(checking)return;
+    /* CLAUDE-FAST 19/12: throttle repeat checks (focus/visibility storms
+       competed with the login execution); first check always runs. */
+    var now=Date.now();if(lastCheck&&now-lastCheck<60000)return;lastCheck=now;checking=true;
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    if(ctl)setTimeout(function(){try{ctl.abort();}catch(e){}},3000);
+    fetch('./version.json?ts='+now,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw Error('unavailable');return r.json();}).then(function(d){
       checking=false;
       var dv=(typeof d.displayVersion==='string'&&/^\d+\.\d+$/.test(d.displayVersion))?d.displayVersion:null;
       showVersion(dv||EMBEDDED.displayVersion);
@@ -275,7 +280,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
     if(!editing)drawBranch();
   }
   function fetchPrefs(b){
-    fetch(GATEWAY+'?action=branchPrefs&branch='+encodeURIComponent(b),{cache:'no-store'})
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    if(ctl)setTimeout(function(){try{ctl.abort();}catch(e){}},3000); /* CLAUDE-FAST: non-critical leg, short timeout */
+    fetch(GATEWAY+'?action=branchPrefs&branch='+encodeURIComponent(b),{cache:'no-store',signal:ctl?ctl.signal:undefined})
       .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
       .then(function(o){
         if(!o||typeof o!=='object')return;
@@ -398,7 +405,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   };
   pin.addEventListener('input',function(){pin.value=digits(pin.value).slice(0,12);});
   /* Android keyboard: keep the focused field reachable above the keyboard. */
-  pin.addEventListener('focus',function(){if(/Android/i.test(navigator.userAgent)){setTimeout(function(){pin.scrollIntoView({block:'center',behavior:'smooth'});},300);}});
+  var _warmed=false;pin.addEventListener('focus',function(){if(!_warmed){_warmed=true;var _b=getBranch();if(_b)fetchPrefs(_b);} /* CLAUDE-FAST: warm Gateway execution while typing PIN */ if(/Android/i.test(navigator.userAgent)){setTimeout(function(){pin.scrollIntoView({block:'center',behavior:'smooth'});},300);}});
 
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -416,7 +423,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
        existing pfLoginPost=1 server route; PIN never travels in the URL
        (history/logs/referrer). Same doGet login/serve path server-side. */
-    var f=document.createElement('form');f.method='POST';f.action=GATEWAY+'?pfv=1103';f.style.display='none';
+    var f=document.createElement('form');f.method='POST';f.action=GATEWAY+'?pfv=1104';f.style.display='none';
     /* VIDEO2321: page loads in hidden frame; login card stays «جارٍ التحقق…»
        (no home skeleton, no white navigation) until pf-ready reveals it. */
     f.target='pfFrame';var _fr=document.getElementById('pfFrame');if(_fr){_fr.hidden=false;}
@@ -479,7 +486,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.46',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.47',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
