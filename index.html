@@ -417,7 +417,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
-  if(!/^https:\/\/([a-z0-9-]+\.)?(script\.google\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
+  if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
   var d=(typeof ev.data==='string')?{type:ev.data}:(ev.data||{}),fr=document.getElementById('pfFrame');if(!fr)return;
   if(d.type==='pf-ready'){window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
     fr.style.opacity='1';fr.style.pointerEvents='auto';}
