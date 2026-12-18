@@ -142,8 +142,29 @@ h1{margin-top:clamp(8px,1.5vh,18px);margin-bottom:clamp(2px,.5vh,6px)}
 .l-field{margin-top:clamp(10px,1.5vh,16px)}
 .btn{margin-top:clamp(10px,1.5vh,16px)}
 footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px,1vh,10px) 10px 0}
+</style><style>/* ROOTFIX 18/12 shell: REAL cached Home (no skeleton bars) stays
+   over the loading page frame until pf-ready — no white navigation. */
+#pfShellHome{position:fixed;inset:0;z-index:99;background:#f8fafc;color:#0f172a;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(86px + env(safe-area-inset-bottom,0px));box-sizing:border-box;font-family:inherit;transition:opacity .18s}
+#pfShellHome[hidden]{display:none}
+#pfShellHome h2{margin:0;font-size:20px;font-weight:900}
+#pfShellHome p{margin:6px 0 0;font-size:13px;font-weight:700;color:#64748b}
+#pfShellHome .row{display:flex;gap:8px;margin:16px 0}
+#pfShellHome .stat{flex:1;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 6px;text-align:center}
+#pfShellHome .stat b{display:block;font-size:22px;font-weight:900}
+#pfShellHome .stat span{font-size:11px;font-weight:700;color:#64748b}
+#pfShellHome .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:10px;font-weight:800}
+#pfShellHome .nav{position:absolute;left:8px;right:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-around;background:#fff;border:1px solid #e2e8f0;border-radius:26px;padding:12px 4px;font-size:11px;font-weight:800;color:#64748b}
+#pfShellHome .nav b{color:#047857}
+#pfFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:98;background:#101b2d}
+#pfFrame[hidden]{display:none}
+@media(prefers-color-scheme:dark){#pfShellHome{background:#101b2d;color:#f1f5f9}#pfShellHome p,#pfShellHome .stat span{color:#94a3b8}
+#pfShellHome .stat,#pfShellHome .card,#pfShellHome .nav{background:#16263d;border-color:#243b5c;color:#f1f5f9}}
 </style></head>
-<body><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
+<body><iframe id="pfFrame" name="pfFrame" title="PharmaFlow" hidden></iframe><div id="pfShellHome" hidden role="status" aria-label="الرئيسية">
+<h2 id="pfShellTitle">الرئيسية</h2><p id="pfShellSub">أهلًا بك</p>
+<div class="row" id="pfShellStats"></div>
+<div class="card">أحدث التحويلات</div><div class="card">النواقص</div>
+<div class="nav"><span>الإعدادات</span><span>المناوبات</span><span>الإنجاز</span><span>الكوبونات</span><span>الطلبات</span><b>الرئيسية</b></div></div><main><img class="logo" src="./pharmaflow-icon-512.png" alt="PharmaFlow PF"><h1>PharmaFlow</h1>
 <noscript><div class="l-note">فعّل JavaScript للدخول إلى التطبيق — Enable JavaScript to sign in to the app</div></noscript>
 <div class="l-card" id="login-card" hidden>
   <form id="login-form" novalidate>
@@ -346,19 +367,31 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
     var rem=document.getElementById('remember-pin');
     if(rem){if(rem.checked)savePin(b,p);else clearPin();}
     loading=true;btn.disabled=true;pin.disabled=true;
-    /* LOGIN-VERIFY 18/12 (Dr. Ahmed): no Home skeleton — the login card
-       stays visible with «جارٍ التحقق…» until the Portal serves. */
+    /* VIDEO-FIX: instant shell Home + status-bar colour; verification
+       continues in the background navigation — never a white screen. */
+    try{var _sh=document.getElementById('pfShellHome');if(_sh){_sh.hidden=false;_sh.style.opacity='1';
+      var _st=document.getElementById('pfShellTitle');if(_st)_st.textContent='صيدلية '+b;
+      var _snap=null;try{_snap=JSON.parse(localStorage.getItem('pf_launcher_home_v1')||'null');}catch(e){}
+      var _stats=(_snap&&_snap.branch===b&&Array.isArray(_snap.stats)&&_snap.stats.length)?_snap.stats:[{v:'—',l:'طلبات'},{v:'—',l:'نواقص'},{v:'—',l:'تحويلات'}];
+      var _row=document.getElementById('pfShellStats');if(_row){_row.innerHTML='';_stats.slice(0,3).forEach(function(x){var d=document.createElement('div');d.className='stat';var bb=document.createElement('b');bb.textContent=String(x.v||'—').slice(0,12);var sp=document.createElement('span');sp.textContent=String(x.l||'').slice(0,24);d.appendChild(bb);d.appendChild(sp);_row.appendChild(d);});}
+      var _tc=document.getElementById('pfShellTheme');
+      if(_tc)_tc.setAttribute('content',window.matchMedia('(prefers-color-scheme: dark)').matches?'#101b2d':'#f8fafc');}}catch(e){}
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
        existing pfLoginPost=1 server route; PIN never travels in the URL
        (history/logs/referrer). Same doGet login/serve path server-side. */
-    var f=document.createElement('form');f.method='POST';f.action=GATEWAY;f.style.display='none';
+    var f=document.createElement('form');f.method='POST';f.action=GATEWAY;f.target='pfFrame';f.style.display='none';
+    var _fr=document.getElementById('pfFrame');if(_fr)_fr.hidden=false;
+    window.__pfShellBranch=b;window.__pfShellForm=f;
+    if(window.__pfShellTimer)clearTimeout(window.__pfShellTimer);
+    window.__pfShellTimer=setTimeout(function(){if(window.__pfShellReady)return;f.target='_top';f.submit();},15000); /* frame failed: direct entry fallback, shell stays until navigation */
     [['pfLoginPost','1'],['branch',b],['pin',p],['dev',getDeviceId()],['plat',platform()]]
       .forEach(function(kv){var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i);});
     document.body.appendChild(f);
-    /* One frame so «جارٍ التحقق…» paints, then submit. */
-    requestAnimationFrame(function(){f.submit();});
+    /* VIDEO-FIX: let the shell Home paint (2 frames) before the
+       navigation commits, so entry never flashes white. */
+    requestAnimationFrame(function(){requestAnimationFrame(function(){f.submit();});});
   });
 
   /* Saved-PIN auto-submit: a saved branch + saved PIN pre-fills the PIN
@@ -415,4 +448,22 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+window.addEventListener('message',function(ev){
+  var fr=document.getElementById('pfFrame');if(!fr)return;if(!/^https:\/\/([a-z0-9-]+\.)?(script\.google\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
+  var d=(typeof ev.data==='string')?{type:ev.data}:(ev.data||{});
+  if(d.type==='pf-ready'){
+    window.__pfShellReady=true;if(window.__pfShellTimer)clearTimeout(window.__pfShellTimer);
+    try{if(d.branch&&d.branch===window.__pfShellBranch&&Array.isArray(d.stats))localStorage.setItem('pf_launcher_home_v1',JSON.stringify({branch:d.branch,stats:d.stats.slice(0,3)}));}catch(e){}
+    var sh=document.getElementById('pfShellHome');
+    if(sh){sh.style.opacity='0';setTimeout(function(){sh.hidden=true;},190);}
+  }else if(d.type==='pf-login-error'){
+    if(window.__pfShellTimer)clearTimeout(window.__pfShellTimer);
+    var sh2=document.getElementById('pfShellHome');if(sh2)sh2.hidden=true;
+    fr.hidden=true;
+    var btn=document.getElementById('submit-btn'),pin=document.getElementById('pin');
+    if(btn)btn.disabled=false;if(pin){pin.disabled=false;pin.value='';}
+    var err=document.getElementById('err');
+    if(err&&/^[a-z_]+$/.test(d.err||'')){err.innerHTML='تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى<small>?err='+d.err+'</small>';err.hidden=false;}
+  }
+});
 </script></body></html>
