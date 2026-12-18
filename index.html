@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.34">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.35">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -146,6 +146,23 @@ footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px
 @media (prefers-color-scheme:dark){html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 @media (prefers-color-scheme:light){html.pf-open,html.pf-open body{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 #pfFrame{bottom:calc(-1 * env(safe-area-inset-bottom,0px))!important;height:calc(100lvh + env(safe-area-inset-bottom,0px))!important;min-height:calc(100lvh + env(safe-area-inset-bottom,0px))!important}
+</style><style>/* Night login unified with page + raised clearer footer (19/12) */
+@media (prefers-color-scheme:dark){
+html:not(.pf-open),html:not(.pf-open) body{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}
+main,.l-card{background-image:none;background-color:rgba(26,42,62,.92);border-color:#405970}
+.l-field label{color:#dae6f4}.l-ctl svg.ic,.l-eye,.l-remember svg{color:#34d399}
+.l-field input{background:#22364d;border-color:#405970;color:#f6f9ff}
+.l-field input::placeholder{color:#a9bdd2}
+.l-mine{background:#22364d;border-color:#405970}
+.l-note{background:#22364d;border-color:#405970}
+.subtitle{color:#c2d2e4}
+.l-inst{background:#1a2a3e;border-color:rgba(110,231,183,.42)}
+.l-inst svg{color:#34d399}
+}
+footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important;font-size:12.5px;color:#e6eef7}
+.l-install{margin-bottom:11px}
+footer .credit{font-size:12px;color:#c9d8e8}
+footer .version{font-size:11.5px}
 </style></head>
 <body><!-- BOTTOM-BLUE FIX 18/12: height:100% resolves against the iOS standalone
      initial containing block, which stops above the home-indicator safe
@@ -423,7 +440,7 @@ fetch('./version.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('unavai
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.34',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.35',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
