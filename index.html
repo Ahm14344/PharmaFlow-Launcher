@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.51">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -56,13 +56,14 @@ html.font-alexandria body,html.font-alexandria .l-card,html.font-alexandria inpu
 .l-save:focus-visible{outline:2px solid #02e89b;outline-offset:2px}
 /* Button: leaf hue deepened to the tile's depth, WHITE text (5.48-7.68:1 AA),
    bright leaf #02E89B as top highlight + focus ring, white login icon. */
-.btn{width:100%;height:56px;margin-top:16px;border-radius:14px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background-image:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);transition:transform .12s,filter .12s}
+.btn{width:100%;height:56px;margin-top:16px;border-radius:14px;font-family:inherit;font-size:16px!important;font-weight:700!important;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;background-image:linear-gradient(135deg,#065f46,#047857);color:#fff;border:1px solid rgba(140,252,195,.55);box-shadow:inset 0 1px 0 rgba(140,252,195,.6),0 10px 26px rgba(4,120,87,.5);transition:transform .12s,filter .12s}
 .btn:hover{filter:brightness(1.08)}
 .btn:active{transform:scale(.98);box-shadow:inset 0 2px 8px rgba(0,0,0,.35),0 4px 12px rgba(4,120,87,.4)}
 .btn:focus-visible{outline:3px solid #02e89b;outline-offset:3px}
 .btn:disabled{cursor:wait;filter:none}
-.btn svg.arr{width:22px;height:22px;flex:none;transform:scaleX(-1)}
-.btn .spin{width:22px;height:22px;flex:none;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn:has(.spin){font-size:15.5px!important}
+.btn svg.arr{width:20px;height:20px;flex:none;transform:scaleX(-1)}
+.btn .spin{width:20px;height:20px;flex:none;border-radius:50%;border:3.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* Remember-me: small opt-in under the button. The PIN is stored obfuscated
    (base64+XOR with the device fingerprint), never plaintext. */
@@ -205,7 +206,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.51',displayVersion:'11.35'};
+  var EMBEDDED={version:'6.5.52',displayVersion:'11.35'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -486,7 +487,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.51',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.52',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
