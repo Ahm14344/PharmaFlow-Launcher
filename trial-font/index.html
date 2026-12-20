@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PharmaFlow — تجربة الخط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Alexandria:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--sec:#475569;--line:#e2e8f0;--blue:#1d4ed8;--green:#15803d;--amber:#b45309;--red:#b91c1c;--navy:#12263f}
+body.dark{--bg:#0d1b2e;--card:#16283f;--ink:#f1f5f9;--sec:#cbd5e1;--line:#2b405c}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:500;line-height:1.5;max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:76px}
+header{background:linear-gradient(135deg,#12263f,#1d4ed8);color:#fff;padding:14px 16px 12px;border-radius:0 0 18px 18px}
+header h1{font-size:18px;font-weight:700}
+header .sub{font-size:12px;font-weight:500;color:#bfdbfe}
+.badge{display:inline-block;background:#dcfce7;color:#166534;font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 10px;margin-top:6px}
+.switch{display:flex;gap:6px;padding:10px 12px 2px;flex-wrap:wrap}
+.switch button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 4px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;min-width:100px}
+.switch button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.switch button.theme{flex:0 0 52px}
+main{padding:12px}
+.tab{display:none}.tab.on{display:block}
+.sec-t{font-size:14.5px;font-weight:700;margin:4px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.counter{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.counter b{display:block;font-size:20px;font-weight:700;color:var(--blue)}
+.counter span{font-size:12px;font-weight:500;color:var(--sec)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.item{font-size:13.5px;font-weight:600}
+.meta{font-size:12px;font-weight:500;color:var(--sec)}
+.pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.g{background:#dcfce7;color:#166534}.pill.a{background:#fef3c7;color:#92400e}.pill.r{background:#fee2e2;color:#991b1b}.pill.b{background:#dbeafe;color:#1e40af}
+body.dark .pill.g{background:#14532d;color:#bbf7d0}body.dark .pill.a{background:#713f12;color:#fde68a}body.dark .pill.r{background:#7f1d1d;color:#fecaca}body.dark .pill.b{background:#1e3a8a;color:#bfdbfe}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:12px;font-family:inherit;font-size:14.5px;font-weight:700;background:var(--green);color:#fff;cursor:pointer;text-align:center}
+.btn.blue{background:var(--blue)}
+input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:16px;background:var(--card);color:var(--ink);margin-bottom:8px}
+input::placeholder{font-size:13.5px;color:var(--sec)}
+.coupon{text-align:center;padding:16px 12px}
+.coupon .code{font-size:22px;font-weight:700;letter-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums}
+.coupon .left{font-size:12px;font-weight:500;color:var(--sec);margin-top:4px}
+.strip{color:#fff;border-radius:12px;padding:9px 12px;font-size:14.5px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+.ach{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.ach:last-child{border-bottom:0}
+.ach .name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.perf{text-align:center;min-width:86px}
+.perf .pct{font-size:11.5px;font-weight:700}
+.perf .grade{font-size:11px;font-weight:600;color:var(--sec)}
+.batt{height:9px;border:1.5px solid var(--sec);border-radius:5px;margin-top:3px;position:relative;overflow:hidden}
+.batt i{position:absolute;inset:1px auto 1px 1px;border-radius:3px;background:var(--green)}
+nav{position:fixed;bottom:0;right:0;left:0;max-width:480px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;font-family:inherit;font-size:11px;font-weight:600;color:var(--sec);cursor:pointer;padding:6px 0;border-radius:10px}
+nav button.on{color:var(--blue);font-weight:700}
+nav button i{display:block;font-style:normal;font-size:17px;line-height:1.2}
+/* نظام @885 توزيع الأدوار */
+body.roles .item,body.roles .meta,body.roles .ach .name{font-family:Tajawal,sans-serif;font-weight:700}
+body.roles .meta{font-size:12.5px;color:#334155}
+body.dark.roles .meta{color:#cbd5e1}
+body.roles nav button{font-size:11.5px;font-weight:700}
+body.roles .pill{font-size:11.5px;font-weight:800}
+body.roles .perf .grade{font-size:14px;font-weight:800;color:var(--ink)}
+/* نظام @884 Cairo الأولى الأخف */
+body.first{font-weight:500}
+body.first .meta{color:#94a3b8}
+body.first .item{font-weight:600}
+body.first nav button{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>PharmaFlow — صيدلية 1205</h1>
+<div class="sub">تجربة خط ثابتة للحكم البصري — بيانات تجريبية، ليست الحي</div>
+<span class="badge">تجربة — ليست الحي</span>
+</header>
+<div class="switch">
+<button id="s884" onclick="setSys('first',this)">Cairo الأولى</button>
+<button id="s885" onclick="setSys('roles',this)">توزيع الأدوار</button>
+<button id="s886" class="on" onclick="setSys('',this)">Cairo البصري</button>
+<button class="theme" onclick="document.body.classList.toggle('dark')" aria-label="ليلي">🌙</button>
+</div>
+<main>
+<section class="tab on" id="t-home">
+<div class="sec-t">الرئيسية</div>
+<div class="counters">
+<div class="counter"><b>14</b><span>تحويلات اليوم</span></div>
+<div class="counter"><b>6</b><span>نواقص مفتوحة</span></div>
+<div class="counter"><b>32</b><span>كوبونات متاحة</span></div>
+</div>
+<div class="card" style="margin-top:10px">
+<div class="row"><div><div class="item">تحويل وارد من صيدلية 1225</div><div class="meta">قبل 20 دقيقة — بانتظار الاستلام</div></div><span class="pill a">قيد التنفيذ</span></div>
+<div class="row"><div><div class="item">طلب ناقص: Panadol Extra 24</div><div class="meta">سُجّل اليوم 09:15</div></div><span class="pill b">جديد</span></div>
+<div class="row"><div><div class="item">كوبون وصفتي متاح الآن</div><div class="meta">المتبقي المشترك 5</div></div><span class="pill g">متاح</span></div>
+</div>
+</section>
+<section class="tab" id="t-trans">
+<div class="sec-t">التحويلات</div>
+<input placeholder="ابحث باسم الصنف أو الكود">
+<div class="card">
+<div class="row"><div><div class="item">Augmentin 1g — 14 قرص</div><div class="meta">إلى صيدلية 1002 — الكمية 10</div></div><span class="pill g">تم التسليم</span></div>
+<div class="row"><div><div class="item">Brufen 400mg — 30 قرص</div><div class="meta">من صيدلية 1336 — الكمية 6</div></div><span class="pill a">في الطريق</span></div>
+<div class="row"><div><div class="item">Casurance 50mg</div><div class="meta">إلى صيدلية 1084 — الكمية 4</div></div><span class="pill b">جديد</span></div>
+</div>
+<button class="btn blue">تحويل جديد</button>
+</section>
+<section class="tab" id="t-short">
+<div class="sec-t">النواقص</div>
+<div class="card">
+<div class="row"><div><div class="item">Similac Gold 1 — 800g</div><div class="meta">طلب عميل — منذ أمس</div></div><span class="pill r">تعذر</span></div>
+<div class="row"><div><div class="item">Vitamin D3 5000 IU</div><div class="meta">طلب عميل — اليوم</div></div><span class="pill g">تم توفيره</span></div>
+<div class="row"><div><div class="item">Omeprazole 20mg — 14 كبسولة</div><div class="meta">طلب عميل — اليوم</div></div><span class="pill a">توفير جزئي</span></div>
+</div>
+<button class="btn">تسجيل ناقص</button>
+</section>
+<section class="tab" id="t-coupon">
+<div class="sec-t">الكوبونات</div>
+<div class="card coupon">
+<div class="meta">كوبون وصفتي — خصم 30 ريال</div>
+<div class="code">WS-482913</div>
+<div class="left">المتبقي المشترك: 5</div>
+</div>
+<button class="btn">تم الاستخدام</button>
+<div class="card" style="margin-top:10px">
+<div class="row"><div class="item">حليب الأطفال</div><span class="pill b">المتبقي 18</span></div>
+<div class="row"><div class="item">الحفاضات</div><span class="pill b">المتبقي 24</span></div>
+<div class="row"><div class="item">PREMI</div><span class="pill b">المتبقي 12</span></div>
+</div>
+</section>
+<section class="tab" id="t-ach">
+<div class="sec-t">الإنجاز — أداء الشهر</div>
+<div class="strip" style="background:#1d569e"><span>المبيعات</span><span>78%</span></div>
+<div class="card">
+<div class="ach"><div class="name">Casurance</div><div class="perf"><div class="pct">78% — <span class="grade">ضعيف</span></div><div class="batt"><i style="width:76%"></i></div></div></div>
+<div class="ach"><div class="name">وصفتي</div><div class="perf"><div class="pct">151% — <span class="grade">بطل</span></div><div class="batt"><i style="width:98%"></i></div></div></div>
+<div class="ach"><div class="name">التأمين</div><div class="perf"><div class="pct">63% — <span class="grade">حرج</span></div><div class="batt"><i style="width:61%;background:var(--amber)"></i></div></div></div>
+<div class="ach"><div class="name">الحليب</div><div class="perf"><div class="pct">87% — <span class="grade">جيد</span></div><div class="batt"><i style="width:85%"></i></div></div></div>
+</div>
+<div class="strip" style="background:#146c4e"><span>الهدف اليومي</span><span>92%</span></div>
+</section>
+<section class="tab" id="t-duty">
+<div class="sec-t">المناوبات — اليوم</div>
+<div class="card">
+<div class="row"><div><div class="item">الفترة الصباحية</div><div class="meta">08:00 — 16:00</div></div><span class="pill g">جارية</span></div>
+<div class="row"><div><div class="item">الفترة المسائية</div><div class="meta">16:00 — 24:00</div></div><span class="pill b">قادمة</span></div>
+<div class="row"><div><div class="item">المناوبة الليلية</div><div class="meta">24:00 — 08:00</div></div><span class="pill a">مجدولة</span></div>
+</div>
+</section>
+</main>
+<nav>
+<button class="on" onclick="go('t-home',this)"><i>⌂</i>الرئيسية</button>
+<button onclick="go('t-trans',this)"><i>⇄</i>التحويلات</button>
+<button onclick="go('t-short',this)"><i>✚</i>النواقص</button>
+<button onclick="go('t-coupon',this)"><i>🎟</i>الكوبونات</button>
+<button onclick="go('t-ach',this)"><i>🏆</i>الإنجاز</button>
+<button onclick="go('t-duty',this)"><i>◷</i>المناوبات</button>
+</nav>
+<script>
+function go(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0)}
+function setSys(cls,b){document.body.classList.remove('roles','first');if(cls)document.body.classList.add(cls);document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+</script>
+</body>
+</html>
