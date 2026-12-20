@@ -129,9 +129,31 @@ body.detailed input{font-size:16px}
 body.detailed input::placeholder{font-size:13.5px}
 body.detailed .coupon .code{font-size:22px;font-weight:700;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 body.detailed .pill{font-size:11.5px;font-weight:600}
+
+/* اقتراح سارة — الأوضح */
+body.sara{font-family:Cairo,sans-serif;font-size:14px;font-weight:600;line-height:1.4;--sec:#334155}
+body.sara.dark{--sec:#CBD5E1}
+body.sara .meta,body.sara .coupon .left,body.sara header .sub{font-size:12.5px;font-weight:600;color:var(--sec);line-height:1.4}
+body.sara header .sub{color:#dbeafe}
+body.sara .counter span{font-size:12.5px;font-weight:700;color:var(--sec);line-height:1.25}
+body.sara .counter b{font-size:22px;font-weight:800}
+body.sara nav button{font-size:11.5px;font-weight:700;color:var(--sec)}
+body.sara nav button.on{font-weight:800}
+body.sara .perf .grade{font-size:12px;font-weight:700;color:var(--ink)}
+body.sara .perf .pct{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+body.sara .pill,body.sara .badge{font-size:12px;font-weight:700}
+body.sara .item{font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden}
+body.sara .ach .name{font-size:13.5px;font-weight:700;line-height:1.3}
+body.sara .sec-t{font-size:15px;font-weight:800;line-height:1.25}
+body.sara .strip{font-size:15px;font-weight:800}
+body.sara .btn{font-size:15px;font-weight:800}
+body.sara input{font-size:16px;font-weight:600}
+body.sara input::placeholder{font-size:13.5px;font-weight:600;color:var(--sec)}
+body.sara .coupon .code{font-size:24px;font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:1px}
+body.sara header h1{font-size:19px;font-weight:800}
 </style>
 </head>
-<body class="detailed">
+<body class="sara">
 <header>
 <h1>PharmaFlow — صيدلية 1205</h1>
 <div class="sub">تجربة خط ثابتة للحكم البصري — بيانات تجريبية، ليست الحي</div>
@@ -141,10 +163,11 @@ body.detailed .pill{font-size:11.5px;font-weight:600}
 <button id="s884" onclick="setSys('first',this)">1) Cairo الأولى @881</button>
 <button id="s885" onclick="setSys('roles',this)">2) توزيع الأدوار @882</button>
 <button id="s886" onclick="setSys('',this)">3) Cairo البصري @883</button>
-<button id="s887" class="on" onclick="setSys('detailed',this)">4) Cairo المفصّل الجديد</button>
+<button id="s887" onclick="setSys('detailed',this)">4) Cairo المفصّل الجديد</button>
+<button id="s888" class="on" onclick="setSys('sara',this)">5) اقتراح سارة — الأوضح</button>
 <button class="theme" onclick="document.body.classList.toggle('dark')" aria-label="ليلي">🌙</button>
 </div>
-<div id="sysName" style="margin:8px 12px 0;background:#12263f;color:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45">أنت تجرب الآن: 4) Cairo المفصّل الجديد<div id="sysDesc" style="font-size:12px;font-weight:500;color:#bfdbfe">Cairo افتراضي، قاع 11px، ثانوي 12/500، تبويبات 11/600 — النظام المفصّل الأخير.</div></div>
+<div id="sysName" style="margin:8px 12px 0;background:#12263f;color:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45">أنت تجرب الآن: 5) اقتراح سارة — الأوضح<div id="sysDesc" style="font-size:12px;font-weight:500;color:#bfdbfe">Cairo مهيمن بوضوح قوي: ثانوي 12.5/600، تبويبات 11.5/700، تقييم 12/700، صنف 14/700 — لا باهت ولا خفيف.</div></div>
 <main>
 <section class="tab on" id="t-home">
 <div class="sec-t">الرئيسية</div>
@@ -221,9 +244,11 @@ body.detailed .pill{font-size:11.5px;font-weight:600}
 <button onclick="go('t-duty',this)"><i>◷</i>المناوبات</button>
 </nav>
 <script>
-function go(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0)}
-var SYS={'first':['1) Cairo الأولى @881','Cairo مهيمن أول نسخة — أوزان صغيرة أخف.'],'roles':['2) توزيع الأدوار @882','Cairo للعناوين وTajawal 700 للجداول والثانوي.'],'':['3) Cairo البصري @883','Cairo بصري متوازن بهرمية هادئة.'],'detailed':['4) Cairo المفصّل الجديد','Cairo افتراضي، قاع 11px، ثانوي 12/500، تبويبات 11/600 — النظام المفصّل الأخير.']};
-function setSys(cls,b){document.body.classList.remove('roles','first','detailed');if(cls)document.body.classList.add(cls);document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on');var s=SYS[cls]||SYS[''];document.getElementById('sysName').firstChild.textContent='أنت تجرب الآن: '+s[0];document.getElementById('sysDesc').textContent=s[1]}
+function fit(){document.querySelectorAll('.item,.ach .name').forEach(function(e){e.style.fontSize='';var f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>11.5){f-=0.5;e.style.fontSize=f+'px'}})}
+window.addEventListener('load',fit);window.addEventListener('resize',fit);
+function go(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0);fit()}
+var SYS={'first':['1) Cairo الأولى @881','Cairo مهيمن أول نسخة — أوزان صغيرة أخف.'],'roles':['2) توزيع الأدوار @882','Cairo للعناوين وTajawal 700 للجداول والثانوي.'],'':['3) Cairo البصري @883','Cairo بصري متوازن بهرمية هادئة.'],'detailed':['4) Cairo المفصّل الجديد','Cairo افتراضي، قاع 11px، ثانوي 12/500، تبويبات 11/600 — النظام المفصّل الأخير.'],'sara':['5) اقتراح سارة — الأوضح','Cairo مهيمن بوضوح قوي: ثانوي 12.5/600، تبويبات 11.5/700، تقييم 12/700، صنف 14/700 — لا باهت ولا خفيف.']};
+function setSys(cls,b){document.body.classList.remove('roles','first','detailed','sara');if(cls)document.body.classList.add(cls);document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on');var s=SYS[cls]||SYS[''];document.getElementById('sysName').firstChild.textContent='أنت تجرب الآن: '+s[0];document.getElementById('sysDesc').textContent=s[1];fit()}
 </script>
 </body>
 </html>
