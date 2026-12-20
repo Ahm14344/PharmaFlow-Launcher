@@ -1,12 +1,12 @@
 /* PharmaFlow launcher: instant start and offline shell. The portal itself always loads live. */
-const CACHE='pf-launcher-v6.5.56-page1142-20261220-trial2';
+const CACHE='pf-launcher-v6.5.56-page1142-20261220-review4';
 const SHELL=['./','./index.html','./manifest.webmanifest','./pharmaflow-icon-180.png','./pharmaflow-icon-192.png','./pharmaflow-icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>{const hadOld=k.some(x=>x!==CACHE);return Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x))).then(()=>self.clients.claim()).then(()=>hadOld?self.clients.matchAll({type:'window'}):[]).then(cs=>Promise.all(cs.map(c=>c.navigate(c.url).catch(()=>null))));}));});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  if(u.pathname.includes('/trial'))return; // trial pages: never intercepted, never cached
+  if(u.pathname.includes('/trial')||u.pathname.includes('/review4'))return; // trial pages: never intercepted, never cached
   if(u.pathname.endsWith('version.json')){e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));return;}
   // Network-first for the Launcher document itself: a stale cached index must
   // never be served again (the pre-29/11 original Launcher came from this cache).
