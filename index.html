@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.62">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -206,7 +206,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.62',displayVersion:'11.48'};
+  var EMBEDDED={version:'6.5.63',displayVersion:'11.49'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -424,7 +424,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
        existing pfLoginPost=1 server route; PIN never travels in the URL
        (history/logs/referrer). Same doGet login/serve path server-side. */
-    var f=document.createElement('form');f.method='POST';f.action=GATEWAY+'?pfv=1148';f.style.display='none';
+    var f=document.createElement('form');f.method='POST';f.action=GATEWAY+'?pfv=1149';f.style.display='none';
     /* VIDEO2321: page loads in hidden frame; login card stays «جارٍ التحقق…»
        (no home skeleton, no white navigation) until pf-ready reveals it. */
     f.target='pfFrame';var _fr=document.getElementById('pfFrame');if(_fr){_fr.hidden=false;}
@@ -487,7 +487,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.62',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.63',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
