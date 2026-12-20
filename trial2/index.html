@@ -138,12 +138,13 @@ body.detailed .pill{font-size:11.5px;font-weight:600}
 <span class="badge">تجربة — ليست الحي</span>
 </header>
 <div class="switch">
-<button id="s884" onclick="setSys('first',this)">Cairo الأولى</button>
-<button id="s885" onclick="setSys('roles',this)">توزيع الأدوار</button>
-<button id="s886" onclick="setSys('',this)">Cairo البصري</button>
-<button id="s887" class="on" onclick="setSys('detailed',this)">Cairo المفصّل</button>
+<button id="s884" onclick="setSys('first',this)">1) Cairo الأولى @881</button>
+<button id="s885" onclick="setSys('roles',this)">2) توزيع الأدوار @882</button>
+<button id="s886" onclick="setSys('',this)">3) Cairo البصري @883</button>
+<button id="s887" class="on" onclick="setSys('detailed',this)">4) Cairo المفصّل الجديد</button>
 <button class="theme" onclick="document.body.classList.toggle('dark')" aria-label="ليلي">🌙</button>
 </div>
+<div id="sysName" style="margin:8px 12px 0;background:#12263f;color:#fff;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;line-height:1.45">أنت تجرب الآن: 4) Cairo المفصّل الجديد<div id="sysDesc" style="font-size:12px;font-weight:500;color:#bfdbfe">Cairo افتراضي، قاع 11px، ثانوي 12/500، تبويبات 11/600 — النظام المفصّل الأخير.</div></div>
 <main>
 <section class="tab on" id="t-home">
 <div class="sec-t">الرئيسية</div>
@@ -221,7 +222,8 @@ body.detailed .pill{font-size:11.5px;font-weight:600}
 </nav>
 <script>
 function go(id,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.scrollTo(0,0)}
-function setSys(cls,b){document.body.classList.remove('roles','first','detailed');if(cls)document.body.classList.add(cls);document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+var SYS={'first':['1) Cairo الأولى @881','Cairo مهيمن أول نسخة — أوزان صغيرة أخف.'],'roles':['2) توزيع الأدوار @882','Cairo للعناوين وTajawal 700 للجداول والثانوي.'],'':['3) Cairo البصري @883','Cairo بصري متوازن بهرمية هادئة.'],'detailed':['4) Cairo المفصّل الجديد','Cairo افتراضي، قاع 11px، ثانوي 12/500، تبويبات 11/600 — النظام المفصّل الأخير.']};
+function setSys(cls,b){document.body.classList.remove('roles','first','detailed');if(cls)document.body.classList.add(cls);document.querySelectorAll('.switch button').forEach(x=>x.classList.remove('on'));b.classList.add('on');var s=SYS[cls]||SYS[''];document.getElementById('sysName').firstChild.textContent='أنت تجرب الآن: '+s[0];document.getElementById('sysDesc').textContent=s[1]}
 </script>
 </body>
 </html>
