@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#0b1e3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PF Trial FS">
+<title>PharmaFlow Trial Full Screen</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+--bg:#0b1e3a;--bg2:#123a6e;--card:#12294d;--card2:#18355f;--text:#f2f7ff;--muted:#b9cbe4;--accent:#02e89b;--nav:#0e2447;--line:rgba(255,255,255,.14)}
+html.light{--bg:#eef4fb;--bg2:#dbe9f7;--card:#ffffff;--card2:#f2f7fd;--text:#12294d;--muted:#4c6484;--accent:#009e6b;--nav:#ffffff;--line:rgba(18,41,77,.14)}
+html,body{margin:0;padding:0;height:100%;overscroll-behavior:none}
+body{position:fixed;inset:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;color:var(--text);
+background:linear-gradient(180deg,var(--bg2),var(--bg));overflow:hidden}
+#app{position:absolute;inset:0;display:flex;flex-direction:column}
+header{padding:calc(var(--sat) + 8px) 14px 10px}
+.topcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topcard h1{font-size:20px;margin:0}.topcard p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.badge{background:var(--accent);color:#04240f;font-weight:800;border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap}
+main{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 14px}
+.panel{display:none}.panel.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
+.box b{display:block;font-size:26px;margin-bottom:4px}.box span{color:var(--muted);font-size:13px}
+.wide{grid-column:1/-1;text-align:right}
+#measure{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.9;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all}
+button.act{appearance:none;border:0;border-radius:14px;background:var(--accent);color:#04240f;font-weight:800;font-size:16px;padding:14px 18px;width:100%;margin-top:10px}
+button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+nav{flex:none;display:flex;background:var(--nav);border-top:1px solid var(--line);padding-bottom:var(--sab)}
+nav button{appearance:none;background:none;border:0;flex:1;color:var(--muted);font:inherit;font-size:11px;font-weight:700;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button .ic{font-size:21px;line-height:1}
+nav button.on{color:var(--accent)}
+</style></head><body>
+<div id="app">
+<header><div class="topcard"><div><h1>PharmaFlow — تجربة الشاشة الكاملة</h1><p id="sub">أيقونة تجريبية فقط، الحي لم يتغير</p></div><div class="badge" id="modeBadge">ليلي</div></div></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+</div>
+<script>
+var TABS=[["home","⌂","الرئيسية"],["orders","⇄","الطلبات"],["coupons","🎟","الكوبونات"],["ach","🏆","الإنجاز"],["duty","🗓","المناوبات"],["settings","⚙","الإعدادات"]];
+var main=document.getElementById('main'),nav=document.getElementById('nav');
+function boxes(t){return '<div class="grid"><div class="box wide"><b>'+t+'</b><span>بطاقة علوية كاملة بلا قص، ومحتوى يستفيد من كامل الشاشة</span></div>'+
+'<div class="box"><b>118</b><span>طلبات</span></div><div class="box"><b>14</b><span>وصفتي متاح</span></div>'+
+'<div class="box"><b>85.2%</b><span>الإنجاز</span></div><div class="box"><b>0</b><span>معلق</span></div></div>';}
+TABS.forEach(function(t,i){
+ var s=document.createElement('section');s.className='panel'+(i===0?' on':'');s.id='p-'+t[0];
+ s.innerHTML=boxes(t[2])+(t[0]==='settings'?'<div class="box wide" style="margin-top:10px"><div id="measure"></div></div><button class="act" id="installBtn">تنزيل أيقونة التجربة (بروفايل)</button><button class="act ghost" id="themeBtn">تبديل ليلي / نهاري</button>':'');
+ main.appendChild(s);
+ var b=document.createElement('button');b.type='button';b.dataset.tab=t[0];if(i===0)b.className='on';
+ b.innerHTML='<span class="ic">'+t[1]+'</span><span>'+t[2]+'</span>';
+ b.addEventListener('click',function(){
+   document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t[0]);});
+   nav.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+   if(t[0]==='settings')measure();
+ });
+ nav.appendChild(b);
+});
+function probe(v){var d=document.createElement('div');d.style.cssText='position:fixed;top:0;left:0;width:0;height:'+v+';visibility:hidden';document.body.appendChild(d);var h=d.getBoundingClientRect().height;d.remove();return Math.round(h*10)/10;}
+function measure(){
+ var vv=window.visualViewport,navR=nav.getBoundingClientRect(),headR=document.querySelector('.topcard').getBoundingClientRect();
+ var lines=['standalone='+(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches),
+ 'inner='+innerWidth+'x'+innerHeight,'visual='+(vv?Math.round(vv.width)+'x'+Math.round(vv.height):'n/a'),
+ 'screen='+screen.width+'x'+screen.height+' dpr='+devicePixelRatio,
+ 'safeTop='+probe('env(safe-area-inset-top,0px)')+' safeBottom='+probe('env(safe-area-inset-bottom,0px)'),
+ 'cardTop='+Math.round(headR.top)+' navBottom='+Math.round(navR.bottom)+' gapBelowNav='+Math.round(innerHeight-navR.bottom),
+ 'theme='+(document.documentElement.classList.contains('light')?'light':'dark')];
+ document.getElementById('measure').textContent=lines.join('\n');
+ return lines;
+}
+function setTheme(light){
+ document.documentElement.classList.toggle('light',light);
+ document.getElementById('themeColor').content=light?'#dbe9f7':'#0b1e3a';
+ document.getElementById('modeBadge').textContent=light?'نهاري':'ليلي';
+}
+setTheme(matchMedia('(prefers-color-scheme: light)').matches);
+document.addEventListener('click',function(e){
+ if(e.target.id==='themeBtn'){setTheme(!document.documentElement.classList.contains('light'));measure();}
+ if(e.target.id==='installBtn'){
+  var url=location.href.split('#')[0];
+  var xml='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict>'+
+  '<key>PayloadContent</key><array><dict><key>FullScreen</key><true/><key>IgnoreManifestScope</key><true/>'+
+  '<key>IsRemovable</key><true/><key>Label</key><string>PF Trial FS</string>'+
+  '<key>PayloadDescription</key><string>PharmaFlow full screen trial</string>'+
+  '<key>PayloadDisplayName</key><string>PF Trial FS</string>'+
+  '<key>PayloadIdentifier</key><string>com.pharmaflow.trialfs.webclip</string>'+
+  '<key>PayloadType</key><string>com.apple.webClip.managed</string>'+
+  '<key>PayloadUUID</key><string>7F3A2C10-9B4D-4E21-8A55-1C6D9E02B471</string>'+
+  '<key>PayloadVersion</key><integer>1</integer><key>URL</key><string>'+url+'</string></dict></array>'+
+  '<key>PayloadDescription</key><string>PharmaFlow full screen trial</string>'+
+  '<key>PayloadDisplayName</key><string>PF Trial FS</string>'+
+  '<key>PayloadIdentifier</key><string>com.pharmaflow.trialfs</string>'+
+  '<key>PayloadOrganization</key><string>PharmaFlow</string>'+
+  '<key>PayloadRemovalDisallowed</key><false/>'+
+  '<key>PayloadType</key><string>Configuration</string>'+
+  '<key>PayloadUUID</key><string>2B8E41D7-5C09-4A6F-9D13-8E7A0F54C692</string>'+
+  '<key>PayloadVersion</key><integer>1</integer></dict></plist>';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([xml],{type:'application/x-apple-aspen-config'}));
+  a.download='PF_Trial_FS.mobileconfig';document.body.appendChild(a);a.click();a.remove();
+ }
+});
+addEventListener('resize',function(){if(document.getElementById('p-settings').classList.contains('on'))measure();});
+window.__pfTrial={measure:measure,setTheme:setTheme};
+</script></body></html>
