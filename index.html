@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.72">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.73">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -206,7 +206,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.72',displayVersion:'11.54'};
+  var EMBEDDED={version:'6.5.73',displayVersion:'11.54'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -487,7 +487,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.72',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.73',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
@@ -510,6 +510,8 @@ function fit(){var f=document.getElementById('pfFrame');if(!f)return;
 if(standalone()){var sh=window.innerHeight,top=0;
 /* PF-FIT-FRAME5 21/12: device photo on 18 Pro Max (440x956) showed FRAME4 full -59 shift puts the top card under the translucent status-bar gradient (compressed/clipped top), while the bottom nav is flush. Keep 16pt clearance: shift up only d-16 and grow height by d-16, so content clears the status gradient and the frame bottom stays flush. Width>=430 only: XS Max (414, correct) and Safari browser untouched. */
 if(window.innerWidth>=430){var d=(window.screen&&screen.height?screen.height:sh)-sh;if(d>16&&d<=80){top=-(d-16);sh=sh+(d-16);}}
+/* PF-FULLSCREEN6 21/12: real-page full-screen. Top offset stays EXACTLY as FRAME5 (excellent on 18 Pro Max, XS Max untouched at top=0); frame height grows 16pt past the flush bottom so the tab bar (raised by the page safe-area bottom padding inside a flush frame) lowers 16pt into balance and content decompresses. On 18 Pro Max frame height = full screen height (956). iOS standalone width>=430 only; XS Max and Safari browser (1201) unchanged. */
+if(navigator.standalone===true&&window.innerWidth>=430){sh=sh+16;}
 f.style.setProperty('height',sh+'px','important');f.style.setProperty('min-height',sh+'px','important');f.style.setProperty('top',top+'px','important');}
 else{var h=(window.visualViewport&&visualViewport.height)||window.innerHeight;
 f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height',h+'px','important');f.style.setProperty('top','0','important');}
