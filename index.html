@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.74">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.75">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -211,7 +211,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.74',displayVersion:'11.54'};
+  var EMBEDDED={version:'6.5.75',displayVersion:'11.55'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -229,6 +229,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
       if(!lv&&!dv)return;
       if(lv===EMBEDDED.version&&dv===EMBEDDED.displayVersion){try{sessionStorage.removeItem('pf_reload_for');}catch(e){}return;}
       if(!allowReload)return;
+      if(window.__pfLoginStarted||document.documentElement.classList.contains('pf-open'))return; /* LOGIN-SPEED 21/12: update reload must never kill an in-flight login */
       var key=(lv||'')+'/'+(dv||'');
       try{if(sessionStorage.getItem('pf_reload_for')===key)return;sessionStorage.setItem('pf_reload_for',key);}catch(e){}
       location.replace('./?v='+encodeURIComponent(lv||dv)+'&ts='+Date.now());
@@ -423,7 +424,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     setBranch(b);
     var rem=document.getElementById('remember-pin');
     if(rem){if(rem.checked)savePin(b,p);else clearPin();}
-    loading=true;btn.disabled=true;pin.disabled=true;
+    loading=true;window.__pfLoginStarted=true;btn.disabled=true;pin.disabled=true;
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
@@ -492,7 +493,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.74',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.75',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
