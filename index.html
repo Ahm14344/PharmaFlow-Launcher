@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.66">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.67">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -146,7 +146,7 @@ footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px
 </style><style>/* Claude bottom fix: gap below iframe matches page, never blue */
 @media (prefers-color-scheme:dark){html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 @media (prefers-color-scheme:light){html.pf-open,html.pf-open body{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
-#pfFrame{bottom:calc(-1 * env(safe-area-inset-bottom,0px))!important;height:calc(100lvh + env(safe-area-inset-bottom,0px))!important;min-height:calc(100lvh + env(safe-area-inset-bottom,0px))!important}
+#pfFrame{bottom:0!important;height:100dvh!important;min-height:100dvh!important}
 </style><style>/* Login original blue restored (19/12) + raised clearer footer kept */
 footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important;font-size:12.5px;font-weight:600;color:#e6eef7}
 .l-install{margin-bottom:11px}
@@ -206,7 +206,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.66',displayVersion:'11.52'};
+  var EMBEDDED={version:'6.5.67',displayVersion:'11.53'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -487,7 +487,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.66',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.67',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
@@ -500,4 +500,16 @@ window.addEventListener('message',function(ev){
     var err=document.getElementById('err');
     if(err&&/^[a-z_]+$/.test(d.err||'')){err.innerHTML='تعذّر الدخول — تحقق من البيانات وحاول مرة أخرى<small>?err='+d.err+'</small>';err.hidden=false;}}
 });
-</script></body></html>
+</script><script>/* PF-FIT-FRAME 21/12: in Safari browser 100lvh extends behind the Safari
+toolbar, hiding the page bottom nav (pharmacy 1201). Size the frame to the
+actually-visible viewport; standalone keeps full height via visualViewport. */
+(function(){function fit(){var f=document.getElementById('pfFrame');if(!f)return;
+var h=(window.visualViewport&&visualViewport.height)||window.innerHeight;
+f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height',h+'px','important');
+f.style.setProperty('bottom','0','important');f.style.setProperty('top','0','important');}
+window.__pfFitFrame=fit;fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,80);setTimeout(fit,350)});
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
+addEventListener('message',function(e){if(e&&e.data&&e.data.type==='pf-fit-frame')fit()});
+setTimeout(fit,300);setTimeout(fit,1200)})();
+</script>
+</body></html>
