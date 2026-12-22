@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.78">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.79">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -211,7 +211,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.78',displayVersion:'11.56'};
+  var EMBEDDED={version:'6.5.79',displayVersion:'11.56'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -447,7 +447,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     try{localStorage.removeItem('pf_boot_v1')}catch(e){}
     var _pre=document.getElementById('pfFrame');
     window.__pfPreloadAt=Date.now();window.__pfBootDone=false;window.__pfReadyQueued=false;
-    if(_pre){_pre.hidden=false;_pre.style.opacity='0';_pre.style.pointerEvents='none';_pre.src='./app/?v=6.5.78&pfpre=1';}
+    if(_pre){_pre.hidden=false;_pre.style.opacity='0';_pre.style.pointerEvents='none';_pre.src='./app/?v=6.5.79&pfpre=1';}
     var _fallback=function(){window.__pfBootDone=true;try{localStorage.removeItem('pf_boot_v1')}catch(e){} _pfOldLoginPost(b,p,_dev,_plat);};
     var _ctl=(typeof AbortController!=='undefined')?new AbortController():null;
     if(_ctl)setTimeout(function(){try{_ctl.abort()}catch(e){}},25000);
@@ -466,7 +466,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
       var fr=document.getElementById('pfFrame');
       window.__pfReady=false;if(window.__pfTimer)clearTimeout(window.__pfTimer);
       window.__pfTimer=setTimeout(function(){if(window.__pfReady)return;_fallback();},20000);
-      if(fr){fr.hidden=false;if(!fr.getAttribute('src'))fr.src='./app/?v=6.5.78&pfpre=1';}
+      if(fr){fr.hidden=false;if(!fr.getAttribute('src'))fr.src='./app/?v=6.5.79&pfpre=1';}
       /* REMOVE-VERIFY 22/12: if the app's one-shot pf-ready fired early (queued
          above), reveal here once its gate is removed after boot — login card
          stays visible with «جارٍ التحقق…» until then, no intermediate page. */
@@ -547,7 +547,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 /* PF PARALLEL 22/12: SW register/update deferred until after reveal. */
 window.__pfRegisterSW=function(){if(window.__pfSWReg||!('serviceWorker' in navigator))return;window.__pfSWReg=true;
-  setTimeout(function(){navigator.serviceWorker.register('./sw.js?v=6.5.78',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});},2500);};
+  setTimeout(function(){navigator.serviceWorker.register('./sw.js?v=6.5.79',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});},2500);};
 setTimeout(function(){if(!window.__pfLoginStarted&&!document.documentElement.classList.contains('pf-open'))window.__pfRegisterSW();},30000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
