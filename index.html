@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.77">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.78">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -211,7 +211,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.77',displayVersion:'11.56'};
+  var EMBEDDED={version:'6.5.78',displayVersion:'11.56'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -446,9 +446,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
        via localStorage pf_boot_v1 (app polls it in pfpre mode). */
     try{localStorage.removeItem('pf_boot_v1')}catch(e){}
     var _pre=document.getElementById('pfFrame');
-    window.__pfPreloadAt=Date.now();
-    if(_pre){_pre.hidden=false;_pre.style.opacity='0';_pre.style.pointerEvents='none';_pre.src='./app/?v=6.5.77&pfpre=1';}
-    var _fallback=function(){try{localStorage.removeItem('pf_boot_v1')}catch(e){} _pfOldLoginPost(b,p,_dev,_plat);};
+    window.__pfPreloadAt=Date.now();window.__pfBootDone=false;window.__pfReadyQueued=false;
+    if(_pre){_pre.hidden=false;_pre.style.opacity='0';_pre.style.pointerEvents='none';_pre.src='./app/?v=6.5.78&pfpre=1';}
+    var _fallback=function(){window.__pfBootDone=true;try{localStorage.removeItem('pf_boot_v1')}catch(e){} _pfOldLoginPost(b,p,_dev,_plat);};
     var _ctl=(typeof AbortController!=='undefined')?new AbortController():null;
     if(_ctl)setTimeout(function(){try{_ctl.abort()}catch(e){}},25000);
     fetch(GATEWAY,{method:'POST',headers:{'Content-Type':'text/plain'},signal:_ctl?_ctl.signal:undefined,
@@ -460,13 +460,23 @@ document.getElementById('year').textContent=new Date().getFullYear();
         btn.innerHTML='<span id="submit-label">'+T('login')+'</span>';btnLabel=document.getElementById('submit-label');
         var eb=document.getElementById('err');if(eb){eb.textContent=o.message||T('errFallback');eb.hidden=false}
         card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');return}
-      o.__at=Date.now();
+      o.__at=Date.now();window.__pfBootDone=true;
       try{localStorage.setItem('pf_boot_v1',JSON.stringify(o));
         localStorage.setItem('pf_ph_session_v1',JSON.stringify({t:o.token,b:o.branch,exp:Date.now()+(o.expiresInSeconds||2592000)*1000}));}catch(e){_fallback();return}
       var fr=document.getElementById('pfFrame');
       window.__pfReady=false;if(window.__pfTimer)clearTimeout(window.__pfTimer);
       window.__pfTimer=setTimeout(function(){if(window.__pfReady)return;_fallback();},20000);
-      if(fr){fr.hidden=false;if(!fr.getAttribute('src'))fr.src='./app/?v=6.5.77&pfpre=1';}
+      if(fr){fr.hidden=false;if(!fr.getAttribute('src'))fr.src='./app/?v=6.5.78&pfpre=1';}
+      /* REMOVE-VERIFY 22/12: if the app's one-shot pf-ready fired early (queued
+         above), reveal here once its gate is removed after boot — login card
+         stays visible with «جارٍ التحقق…» until then, no intermediate page. */
+      var _rv=setInterval(function(){try{var d2=fr&&fr.contentDocument;
+        if(d2&&!d2.getElementById('pfLiveGate')&&d2.querySelector('#pfHomePanel .pf-home-stat b')){
+          clearInterval(_rv);document.documentElement.classList.add('pf-open');window.__pfReady=true;
+          if(window.__pfTimer)clearTimeout(window.__pfTimer);
+          fr.style.opacity='1';fr.style.pointerEvents='auto';
+          if(window.__pfRegisterSW)window.__pfRegisterSW();}}catch(e){}},200);
+      setTimeout(function(){clearInterval(_rv)},20000);
     }).catch(function(){_fallback();});
     return;
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
@@ -537,7 +547,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 /* PF PARALLEL 22/12: SW register/update deferred until after reveal. */
 window.__pfRegisterSW=function(){if(window.__pfSWReg||!('serviceWorker' in navigator))return;window.__pfSWReg=true;
-  setTimeout(function(){navigator.serviceWorker.register('./sw.js?v=6.5.77',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});},2500);};
+  setTimeout(function(){navigator.serviceWorker.register('./sw.js?v=6.5.78',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});},2500);};
 setTimeout(function(){if(!window.__pfLoginStarted&&!document.documentElement.classList.contains('pf-open'))window.__pfRegisterSW();},30000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
@@ -545,7 +555,7 @@ window.addEventListener('message',function(ev){
   var d=(typeof ev.data==='string')?{type:ev.data}:(ev.data||{}),fr=document.getElementById('pfFrame');if(!fr)return;
   function pfTheme(dark){var h=document.documentElement;h.classList.toggle('pf-dark',!!dark);h.classList.toggle('pf-light',!dark);
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#101b2d':'#f8fafc');}
-  if(d.type==='pf-ready'){document.documentElement.classList.add('pf-open');if(typeof d.dark==='boolean')pfTheme(d.dark);window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
+  if(d.type==='pf-ready'){if(!window.__pfBootDone&&window.__pfLoginStarted){window.__pfReadyQueued=true;return;}document.documentElement.classList.add('pf-open');if(typeof d.dark==='boolean')pfTheme(d.dark);window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
     fr.style.opacity='1';fr.style.pointerEvents='auto';if(window.__pfRegisterSW)window.__pfRegisterSW();}
   else if(d.type==='pf-theme'){if(typeof d.dark==='boolean')pfTheme(d.dark);}
   else if(d.type==='pf-login-error'){if(window.__pfTimer)clearTimeout(window.__pfTimer);document.documentElement.classList.remove('pf-open');fr.hidden=true;fr.style.opacity='0';fr.style.pointerEvents='none';
