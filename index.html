@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.75">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.76">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -211,7 +211,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.75',displayVersion:'11.55'};
+  var EMBEDDED={version:'6.5.76',displayVersion:'11.56'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -414,6 +414,15 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* Android keyboard: keep the focused field reachable above the keyboard. */
   var _warmed=false;pin.addEventListener('focus',function(){if(!_warmed){_warmed=true;var _b=getBranch();if(_b)fetchPrefs(_b);} /* CLAUDE-FAST: warm Gateway execution while typing PIN */ if(/Android/i.test(navigator.userAgent)){setTimeout(function(){pin.scrollIntoView({block:'center',behavior:'smooth'});},300);}});
 
+  function _pfOldLoginPost(b,p,dev,plat){
+    var f=document.createElement('form');f.method='POST';f.action=GATEWAY+'?pfv=1149';f.style.display='none';
+    f.target='pfFrame';var _fr=document.getElementById('pfFrame');if(_fr){_fr.hidden=false;_fr.removeAttribute('src');}
+    window.__pfReady=false;if(window.__pfTimer)clearTimeout(window.__pfTimer);
+    window.__pfTimer=setTimeout(function(){if(window.__pfReady)return;f.target='_top';f.submit();},20000);
+    [['pfLoginPost','1'],['branch',b],['pin',p],['dev',dev],['plat',plat]]
+      .forEach(function(kv){var i=document.createElement('input');i.type='hidden';i.name=kv[0];i.value=kv[1];f.appendChild(i);});
+    document.body.appendChild(f);f.submit();
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(loading)return;
@@ -427,6 +436,30 @@ document.getElementById('year').textContent=new Date().getFullYear();
     loading=true;window.__pfLoginStarted=true;btn.disabled=true;pin.disabled=true;
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
+    /* PF SPEED LIVE 11.56: ONE login-bootstrap request, then the static page
+       (same origin, SW-cached) reveals page+data together. Any failure falls
+       back to the proven POST flow below — workflow never stops. */
+    var _dev=getDeviceId(),_plat=platform();
+    var _fallback=function(){try{localStorage.removeItem('pf_boot_v1')}catch(e){} _pfOldLoginPost(b,p,_dev,_plat);};
+    var _ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    if(_ctl)setTimeout(function(){try{_ctl.abort()}catch(e){}},25000);
+    fetch(GATEWAY,{method:'POST',headers:{'Content-Type':'text/plain'},signal:_ctl?_ctl.signal:undefined,
+      body:JSON.stringify({protocol:'pf-pharmacy-spark-v1',action:'pfLoginBootstrap',data:{branch:b,pin:p,platform:'page',deviceId:_dev}})})
+    .then(function(r){return r.text()}).then(function(t){var o=null;try{o=JSON.parse(t)}catch(e){}
+      if(!o){_fallback();return}
+      if(!o.success){loading=false;btn.disabled=false;pin.disabled=false;pin.value='';clearPin();
+        btn.innerHTML='<span id="submit-label">'+T('login')+'</span>';btnLabel=document.getElementById('submit-label');
+        var eb=document.getElementById('err');if(eb){eb.textContent=o.message||T('errFallback');eb.hidden=false}
+        card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');return}
+      o.__at=Date.now();
+      try{localStorage.setItem('pf_boot_v1',JSON.stringify(o));
+        localStorage.setItem('pf_ph_session_v1',JSON.stringify({t:o.token,b:o.branch,exp:Date.now()+(o.expiresInSeconds||2592000)*1000}));}catch(e){_fallback();return}
+      var fr=document.getElementById('pfFrame');
+      window.__pfReady=false;if(window.__pfTimer)clearTimeout(window.__pfTimer);
+      window.__pfTimer=setTimeout(function(){if(window.__pfReady)return;_fallback();},20000);
+      if(fr){fr.hidden=false;fr.src='./app/?v=6.5.76';}
+    }).catch(function(){_fallback();});
+    return;
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
        existing pfLoginPost=1 server route; PIN never travels in the URL
        (history/logs/referrer). Same doGet login/serve path server-side. */
@@ -493,10 +526,10 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.75',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.76',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
-  if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
+  if(ev.origin!==location.origin&&!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
   var d=(typeof ev.data==='string')?{type:ev.data}:(ev.data||{}),fr=document.getElementById('pfFrame');if(!fr)return;
   function pfTheme(dark){var h=document.documentElement;h.classList.toggle('pf-dark',!!dark);h.classList.toggle('pf-light',!dark);
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#101b2d':'#f8fafc');}
