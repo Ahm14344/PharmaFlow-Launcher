@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.76">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.77">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -211,7 +211,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.76',displayVersion:'11.56'};
+  var EMBEDDED={version:'6.5.77',displayVersion:'11.56'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -440,6 +440,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
        (same origin, SW-cached) reveals page+data together. Any failure falls
        back to the proven POST flow below — workflow never stops. */
     var _dev=getDeviceId(),_plat=platform();
+    /* PF PARALLEL 22/12: load /app/ hidden NOW, in parallel with the Bootstrap
+       request, so download+parse leave the waiting path. Frame stays opacity:0
+       behind «جارٍ التحقق…»; reveal only on pf-ready after boot is handed over
+       via localStorage pf_boot_v1 (app polls it in pfpre mode). */
+    try{localStorage.removeItem('pf_boot_v1')}catch(e){}
+    var _pre=document.getElementById('pfFrame');
+    window.__pfPreloadAt=Date.now();
+    if(_pre){_pre.hidden=false;_pre.style.opacity='0';_pre.style.pointerEvents='none';_pre.src='./app/?v=6.5.77&pfpre=1';}
     var _fallback=function(){try{localStorage.removeItem('pf_boot_v1')}catch(e){} _pfOldLoginPost(b,p,_dev,_plat);};
     var _ctl=(typeof AbortController!=='undefined')?new AbortController():null;
     if(_ctl)setTimeout(function(){try{_ctl.abort()}catch(e){}},25000);
@@ -447,7 +455,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
       body:JSON.stringify({protocol:'pf-pharmacy-spark-v1',action:'pfLoginBootstrap',data:{branch:b,pin:p,platform:'page',deviceId:_dev}})})
     .then(function(r){return r.text()}).then(function(t){var o=null;try{o=JSON.parse(t)}catch(e){}
       if(!o){_fallback();return}
-      if(!o.success){loading=false;btn.disabled=false;pin.disabled=false;pin.value='';clearPin();
+      if(!o.success){var _pf=document.getElementById('pfFrame');if(_pf){_pf.removeAttribute('src');_pf.hidden=true;}
+        loading=false;window.__pfLoginStarted=false;btn.disabled=false;pin.disabled=false;pin.value='';clearPin();
         btn.innerHTML='<span id="submit-label">'+T('login')+'</span>';btnLabel=document.getElementById('submit-label');
         var eb=document.getElementById('err');if(eb){eb.textContent=o.message||T('errFallback');eb.hidden=false}
         card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');return}
@@ -457,7 +466,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
       var fr=document.getElementById('pfFrame');
       window.__pfReady=false;if(window.__pfTimer)clearTimeout(window.__pfTimer);
       window.__pfTimer=setTimeout(function(){if(window.__pfReady)return;_fallback();},20000);
-      if(fr){fr.hidden=false;fr.src='./app/?v=6.5.76';}
+      if(fr){fr.hidden=false;if(!fr.getAttribute('src'))fr.src='./app/?v=6.5.77&pfpre=1';}
     }).catch(function(){_fallback();});
     return;
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
@@ -526,7 +535,10 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.76',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+/* PF PARALLEL 22/12: SW register/update deferred until after reveal. */
+window.__pfRegisterSW=function(){if(window.__pfSWReg||!('serviceWorker' in navigator))return;window.__pfSWReg=true;
+  setTimeout(function(){navigator.serviceWorker.register('./sw.js?v=6.5.77',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});},2500);};
+setTimeout(function(){if(!window.__pfLoginStarted&&!document.documentElement.classList.contains('pf-open'))window.__pfRegisterSW();},30000);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 window.addEventListener('message',function(ev){
   if(ev.origin!==location.origin&&!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
@@ -534,7 +546,7 @@ window.addEventListener('message',function(ev){
   function pfTheme(dark){var h=document.documentElement;h.classList.toggle('pf-dark',!!dark);h.classList.toggle('pf-light',!dark);
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#101b2d':'#f8fafc');}
   if(d.type==='pf-ready'){document.documentElement.classList.add('pf-open');if(typeof d.dark==='boolean')pfTheme(d.dark);window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
-    fr.style.opacity='1';fr.style.pointerEvents='auto';}
+    fr.style.opacity='1';fr.style.pointerEvents='auto';if(window.__pfRegisterSW)window.__pfRegisterSW();}
   else if(d.type==='pf-theme'){if(typeof d.dark==='boolean')pfTheme(d.dark);}
   else if(d.type==='pf-login-error'){if(window.__pfTimer)clearTimeout(window.__pfTimer);document.documentElement.classList.remove('pf-open');fr.hidden=true;fr.style.opacity='0';fr.style.pointerEvents='none';
     var btn=document.getElementById('submit-btn'),pin=document.getElementById('pin');

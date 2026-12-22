@@ -127,6 +127,19 @@ var bootPromise=null,bootResult=null;
 /* Boot handed from Launcher login (one request already done there). */
 try{var raw=localStorage.getItem('pf_boot_v1');if(raw){localStorage.removeItem('pf_boot_v1');
   var bo=JSON.parse(raw);if(bo&&bo.success&&bo.token&&Date.now()-(bo.__at||0)<120000){bootResult=bo;storeSession(bo);bo.inlineBoot=true;window.PF_INLINE_BOOT_=bo;bootPromise=Promise.resolve(bo)}}}catch(e){}
+/* PF PARALLEL 22/12: preloaded hidden during Launcher login (pfpre=1).
+   Wait for the boot handover in localStorage; never redirect, never use a
+   stale saved session for a different branch. Reveal only after boot. */
+var pfPre=/[?&]pfpre=1/.test(location.search);
+if(!bootPromise&&pfPre){bootPromise=new Promise(function(resolve){
+  var tries=0,iv=setInterval(function(){tries++;
+    try{var raw2=localStorage.getItem('pf_boot_v1');
+      if(raw2){var bo2=JSON.parse(raw2);
+        if(bo2&&bo2.success&&bo2.token&&Date.now()-(bo2.__at||0)<120000){
+          localStorage.removeItem('pf_boot_v1');bootResult=bo2;storeSession(bo2);
+          bo2.inlineBoot=true;window.PF_INLINE_BOOT_=bo2;clearInterval(iv);resolve(bo2);return;}}}catch(e){}
+    if(tries>600){clearInterval(iv);resolve(null);try{location.replace('../')}catch(e){}}
+  },50);});}
 /* Reopen with saved session: start bootstrap early, in parallel with parsing. */
 if(!bootPromise){var sess0=session();
   if(sess0){bootPromise=post({protocol:'pf-pharmacy-spark-v1',action:'pfBootstrap',token:sess0.t,data:{}}).then(function(d){bootResult=d;if(d&&d.success){d.inlineBoot=true;window.PF_INLINE_BOOT_=d}return d}).catch(function(){return null})}
