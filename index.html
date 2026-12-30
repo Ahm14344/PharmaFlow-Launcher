@@ -495,6 +495,37 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.88',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+/* Print/share (Dr Ahmed 30/12): the ready offer PDF ascends from the
+   nested Google frames to this Launcher top page, which opens the phone
+   share sheet itself (printing from inside it). If the phone refuses the
+   first tap, a Launcher «مشاركة/طباعة» button appears; its tap is a fresh
+   gesture. No attached blob page, no Safari. */
+var pfSharePending_=null;
+function pfShareBtn_(show){
+  var b=document.getElementById('pfShareTopBtn');
+  if(!b){
+    b=document.createElement('button');b.id='pfShareTopBtn';b.type='button';
+    b.textContent='مشاركة/طباعة';
+    b.setAttribute('style','position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:999;min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#047857;color:#fff;font:700 17px system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer');
+    b.addEventListener('click',function(){pfShareTry_(true);});
+    document.body.appendChild(b);
+  }
+  b.hidden=!show;
+}
+function pfShareTry_(fromBtn){
+  var d=pfSharePending_;if(!d)return;
+  var file=null;
+  try{file=new File([d.blob],d.name||'offer-cards.pdf',{type:'application/pdf'})}catch(e){}
+  var can=false;
+  try{can=!!(file&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]})))}catch(e){}
+  if(!can){if(!fromBtn)pfShareBtn_(true);return;}
+  navigator.share({files:[file],title:d.title||'كروت العروض'}).then(function(){
+    pfSharePending_=null;pfShareBtn_(false);
+  }).catch(function(err){
+    if(err&&err.name==='AbortError'){pfSharePending_=null;pfShareBtn_(false);return;}
+    pfShareBtn_(true);
+  });
+}
 window.addEventListener('message',function(ev){
   if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
   var d=(typeof ev.data==='string')?{type:ev.data}:(ev.data||{}),fr=document.getElementById('pfFrame');if(!fr)return;
@@ -503,6 +534,7 @@ window.addEventListener('message',function(ev){
   if(d.type==='pf-ready'){document.documentElement.classList.add('pf-open');if(typeof d.dark==='boolean')pfTheme(d.dark);window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
     fr.style.opacity='1';fr.style.pointerEvents='auto';}
   else if(d.type==='pf-theme'){if(typeof d.dark==='boolean')pfTheme(d.dark);}
+  else if(d.type==='pf-share-pdf'&&d.blob){pfSharePending_=d;pfShareTry_(false);}
   else if(d.type==='pf-login-error'){if(window.__pfTimer)clearTimeout(window.__pfTimer);document.documentElement.classList.remove('pf-open');fr.hidden=true;fr.style.opacity='0';fr.style.pointerEvents='none';
     var btn=document.getElementById('submit-btn'),pin=document.getElementById('pin');
     if(btn)btn.disabled=false;if(pin){pin.disabled=false;pin.value='';}
