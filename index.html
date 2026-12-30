@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.96">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.97">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -147,6 +147,11 @@ footer{position:static;flex:0 0 auto;width:100%;max-width:100%;padding:clamp(6px
 @media (prefers-color-scheme:dark){html.pf-open,html.pf-open body{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#101b2d!important;background-image:radial-gradient(circle at 50% 0%,rgba(16,185,129,.22) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 @media (prefers-color-scheme:light){html.pf-open,html.pf-open body{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important;background-attachment:fixed!important}#pfFrame{background-color:#f8fafc!important;background-image:radial-gradient(circle at 50% 0%,rgba(5,150,105,.18) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(2,132,199,.05) 0%,transparent 45%)!important}}
 #pfFrame{bottom:0!important;height:100dvh!important;min-height:100dvh!important}
+</style><style>/* PF-LOGIN-HIDE 30/12: once the page is open (pf-ready), the Launcher
+   login card + footer must never show behind/below the frame. Device photo:
+   achievement on top, login card + PIN keyboard below (frame shrank with the
+   keyboard / iOS panned to the still-focused PIN input, revealing login). */
+html.pf-open main,html.pf-open footer{display:none!important}
 </style><style>/* Login original blue restored (19/12) + raised clearer footer kept */
 footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px)!important;font-size:12.5px;font-weight:600;color:#e6eef7}
 .l-install{margin-bottom:11px}
@@ -211,7 +216,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.96',displayVersion:'12.00'};
+  var EMBEDDED={version:'6.5.97',displayVersion:'12.00'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -424,7 +429,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     setBranch(b);
     var rem=document.getElementById('remember-pin');
     if(rem){if(rem.checked)savePin(b,p);else clearPin();}
-    loading=true;window.__pfLoginStarted=true;btn.disabled=true;pin.disabled=true;
+    loading=true;window.__pfLoginStarted=true;try{pin.blur();}catch(e){}btn.disabled=true;pin.disabled=true;
     var bi=document.getElementById('branch');if(bi)bi.disabled=true;
     btn.innerHTML='<span class="spin"></span><span>'+T('loading')+'</span>';
     /* SPEED-VIDEO 09/12 + security: POST branch+PIN in the body via the
@@ -493,7 +498,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.96',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.97',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 /* Print/share (Dr Ahmed 30/12): the ready offer PDF ascends from the
    nested Google frames to this Launcher top page, which opens the phone
@@ -532,7 +537,7 @@ window.addEventListener('message',function(ev){
   function pfTheme(dark){var h=document.documentElement;h.classList.toggle('pf-dark',!!dark);h.classList.toggle('pf-light',!dark);
     var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#101b2d':'#f8fafc');}
   if(d.type==='pf-ready'){document.documentElement.classList.add('pf-open');if(typeof d.dark==='boolean')pfTheme(d.dark);window.__pfReady=true;if(window.__pfTimer)clearTimeout(window.__pfTimer);
-    fr.style.opacity='1';fr.style.pointerEvents='auto';}
+    fr.style.opacity='1';fr.style.pointerEvents='auto';try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}catch(e){}}
   else if(d.type==='pf-theme'){if(typeof d.dark==='boolean')pfTheme(d.dark);}
   else if(d.type==='pf-share-pdf'&&d.blob){pfSharePending_=d;pfShareTry_(false);}
   else if(d.type==='pf-login-error'){if(window.__pfTimer)clearTimeout(window.__pfTimer);document.documentElement.classList.remove('pf-open');fr.hidden=true;fr.style.opacity='0';fr.style.pointerEvents='none';
@@ -555,6 +560,13 @@ if(window.innerWidth>=430){var d=(window.screen&&screen.height?screen.height:sh)
 if(navigator.standalone===true&&window.innerWidth>=430){sh=sh+16;}
 f.style.setProperty('height',sh+'px','important');f.style.setProperty('min-height',sh+'px','important');f.style.setProperty('top',top+'px','important');}
 else{var h=(window.visualViewport&&visualViewport.height)||window.innerHeight;
+/* PF-FIT-KEYBOARD 30/12: a >150px visualViewport shrink while the page is
+   open is the keyboard, not Safari chrome: keep the frame at its full
+   height so the page (which handles the keyboard itself) is not split
+   and nothing behind the frame is revealed. Toolbar-size changes follow. */
+if(window.innerWidth!==window.__pfFitW){window.__pfFitW=window.innerWidth;window.__pfFitMax=0;}
+if(h>(window.__pfFitMax||0))window.__pfFitMax=h;
+if(document.documentElement.classList.contains('pf-open')&&window.__pfFitMax-h>150)h=window.__pfFitMax;
 f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height',h+'px','important');f.style.setProperty('top','0','important');}
 f.style.setProperty('bottom','auto','important');}
 window.__pfFitFrame=fit;fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,80);setTimeout(fit,350)});
