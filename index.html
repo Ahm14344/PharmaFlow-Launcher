@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.104">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.105">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -216,7 +216,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.104',displayVersion:'12.15'};
+  var EMBEDDED={version:'6.5.105',displayVersion:'12.17'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -498,7 +498,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.104',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.105',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 /* Print/share (Dr Ahmed 30/12): the ready offer PDF ascends from the
    nested Google frames to this Launcher top page, which opens the phone
@@ -605,26 +605,105 @@ setTimeout(fit,300);setTimeout(fit,1200)})();
     if(open)return;open=true;
     var wrap=document.createElement('div');wrap.id='pfScanWrap';wrap.dir='rtl';
     wrap.setAttribute('style','position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box;font-family:system-ui,sans-serif');
-    wrap.innerHTML='<div id="pfScanMsg" style="color:#fff;font-size:19px;font-weight:700;text-align:center">وجّه الكاميرا إلى باركود الصنف…</div>'
-      +'<div style="color:#a5f3fc;font-size:14px;text-align:center">كود SAP ‏6 أرقام على ملصق الرف — القراءة automatic بلا تصوير</div>'
+    wrap.innerHTML='<div id="pfScanMsg" style="color:#fff;font-size:19px;font-weight:700;text-align:center;line-height:1.6">وجّه الكاميرا إلى باركود الصنف…</div>'
+      +'<div id="pfScanSub" style="color:#a5f3fc;font-size:14px;text-align:center;line-height:1.7">كود SAP ‏6 أرقام على ملصق الرف — القراءة automatic بلا تصوير</div>'
       +'<video id="pfScanVideo" playsinline muted autoplay style="width:min(92vw,520px);max-height:58dvh;border:3px solid #34d399;border-radius:18px;object-fit:cover;background:#111"></video>'
+      +'<button type="button" id="pfScanOpen" style="display:none;min-height:56px;padding:0 44px;border:0;border-radius:999px;background:#34d399;color:#06281c;font-size:18px;font-weight:800;cursor:pointer">افتح الكاميرا</button>'
       +'<button type="button" id="pfScanClose" style="min-height:52px;padding:0 44px;border:0;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:700;cursor:pointer">إغلاق</button>';
     document.body.appendChild(wrap);
     document.getElementById('pfScanClose').addEventListener('click',function(){finish('');});
-    var msg=document.getElementById('pfScanMsg'),v=document.getElementById('pfScanVideo');
+    var msg=document.getElementById('pfScanMsg'),sub=document.getElementById('pfScanSub'),v=document.getElementById('pfScanVideo'),openBtn=document.getElementById('pfScanOpen');
+    /* PF-IOS-PHOTO 31/12 (Dr. Ahmed): keep this same design on screen, but
+       on iPhone go back to ONE photo taken by iOS itself
+       (input capture=environment). iOS owns the camera and hands the site
+       only the photo, so NO site camera permission is ever requested in
+       the Profile. The photo is decoded locally (ZXing) and only a
+       6-digit SAP code is accepted. Android live scan below is unchanged. */
+    var isIOSPhoto=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(isIOSPhoto){
+      msg.textContent='صوّر باركود الصنف…';
+      sub.textContent='كود SAP ‏6 أرقام على ملصق الرف — صورة واحدة بكاميرا الآيفون';
+      var img=document.createElement('img');img.id='pfScanPhoto';img.alt='';
+      img.setAttribute('style','width:min(92vw,520px);aspect-ratio:4/3;max-height:58dvh;border:3px solid #34d399;border-radius:18px;object-fit:cover;background:#111');
+      v.parentNode.insertBefore(img,v);v.remove();
+      var file=document.createElement('input');
+      file.type='file';file.accept='image/*';file.setAttribute('capture','environment');
+      file.style.display='none';wrap.appendChild(file);
+      openBtn.textContent='صوّر الباركود';openBtn.style.display='';
+      openBtn.addEventListener('click',function(){file.click();});
+      file.addEventListener('change',async function(){
+        var f=file.files&&file.files[0];file.value='';
+        if(!f)return;
+        var url=URL.createObjectURL(f);
+        img.src=url;img.style.display='';
+        msg.textContent='جارٍ قراءة الصورة…';
+        try{
+          if(!window.ZXing){
+            await new Promise(function(res,rej){
+              var sc=document.createElement('script');
+              sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+              sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+            });
+          }
+          if(!open)return;
+          var ZX=window.ZXing,hints=new Map();
+          hints.set(ZX.DecodeHintType.TRY_HARDER,true);
+          hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13,ZX.BarcodeFormat.EAN_8,
+            ZX.BarcodeFormat.CODE_128,ZX.BarcodeFormat.CODE_39,ZX.BarcodeFormat.UPC_A,ZX.BarcodeFormat.UPC_E,
+            ZX.BarcodeFormat.ITF]);
+          var reader=new ZX.BrowserMultiFormatReader(hints);
+          var result=await reader.decodeFromImageUrl(url);
+          if(!open)return;
+          if(result&&accept(result.getText(),msg))return;
+          if(result){if(msg.textContent==='جارٍ قراءة الصورة…')msg.textContent='لم يُقرأ كود SAP (6 أرقام) — صوّر ملصق الرف مرة أخرى.';openBtn.textContent='صوّر مرة أخرى';}
+          else msg.textContent='لم تُقرأ الصورة — قرّب الكاميرا من الباركود وصوّر مرة أخرى.';
+        }catch(e){
+          if(open){msg.textContent='لم تُقرأ الصورة — قرّب الكاميرا من الباركود وصوّر مرة أخرى.';openBtn.textContent='صوّر مرة أخرى';}
+        }
+      });
+      return;
+    }
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
       msg.textContent='الكاميرا غير متاحة في هذا المتصفح — اكتب كود SAP يدويًا.';
       return;
     }
-    try{
-      stream=await navigator.mediaDevices.getUserMedia(
-        {video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
-    }catch(e){
-      msg.textContent=(e&&e.name==='NotAllowedError')
-        ?'إذن الكاميرا مرفوض — اسمح بالكاميرا من إعدادات المتصفح، أو اكتب الكود يدويًا.'
-        :'تعذر فتح الكاميرا — اكتب كود SAP يدويًا.';
-      return;
-    }
+    /* PF-IOS-CAM 31/12: on iPhone the scan request arrives by postMessage
+       from the Apps Script frame, so this top page has NO user gesture and
+       iOS standalone (Profile) rejects getUserMedia silently, with no
+       prompt. Ask from a real tap in THIS page instead. A silent denial
+       state also survives reloads in a Home Screen web app; only fully
+       closing and relaunching the Profile clears it, so say so plainly. */
+    var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var opened=await new Promise(function(resolve){
+      var tried=false;
+      function attempt(){
+        if(tried)return;tried=true;
+        openBtn.style.display='none';
+        msg.textContent='جارٍ فتح الكاميرا…';
+        navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
+        .then(function(st){
+          try{var tr=st.getVideoTracks()[0];if(tr&&tr.applyConstraints)tr.applyConstraints({width:{ideal:1280},height:{ideal:720}}).catch(function(){});}catch(e){}
+          resolve(st);
+        })
+        .catch(function(e){
+          tried=false;
+          if(e&&e.name==='NotAllowedError'){
+            msg.textContent='إذن الكاميرا مرفوض — اضغط «حاول مرة أخرى» واختر «سماح».';
+            sub.textContent='لو لم يظهر سؤال السماح: اقفل البروفايل تمامًا من شاشة التطبيقات ثم افتحه من جديد وحاول، وتأكد أن الإعدادات ← Safari ← الكاميرا على «سؤال» أو «سماح».';
+            openBtn.textContent='حاول مرة أخرى';
+          }else{
+            msg.textContent='تعذر فتح الكاميرا — حاول مرة أخرى، أو اكتب كود SAP يدويًا.';
+          }
+          openBtn.style.display='';
+        });
+      }
+      openBtn.addEventListener('click',attempt);
+      if(isIOS){
+        msg.textContent='اضغط «افتح الكاميرا» واختر «سماح» عند السؤال.';
+        openBtn.style.display='';
+      }else attempt();
+    });
+    stream=opened;
     if(!open){stream.getTracks().forEach(function(t){t.stop();});stream=null;return;}
     v.srcObject=stream;
     try{await v.play();}catch(e){}
