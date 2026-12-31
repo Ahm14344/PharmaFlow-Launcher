@@ -5,7 +5,7 @@
 <title>PharmaFlow</title>
 <link rel="apple-touch-icon" sizes="180x180" href="./pharmaflow-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./pharmaflow-icon-192.png">
-<link rel="manifest" href="./manifest.webmanifest?v=6.5.102">
+<link rel="manifest" href="./manifest.webmanifest?v=6.5.103">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -216,7 +216,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    URL (also bypasses GitHub's 600s HTTP cache). Session guard prevents a
    reload loop while the CDN catches up. No design/behaviour change. */
 (function(){
-  var EMBEDDED={version:'6.5.102',displayVersion:'12.05'};
+  var EMBEDDED={version:'6.5.103',displayVersion:'12.08'};
   var checking=false,lastCheck=0;
   function showVersion(v){var el=document.getElementById('version');if(el&&v){el.textContent='v'+v;el.hidden=false;}}
   function check(allowReload){
@@ -498,7 +498,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   /* prefs warm-up already started before auto-submit arming (above) */
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.102',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js?v=6.5.103',{updateViaCache:'none'}).then(function(r){r.update();}).catch(function(){});});}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 /* Print/share (Dr Ahmed 30/12): the ready offer PDF ascends from the
    nested Google frames to this Launcher top page, which opens the phone
@@ -573,5 +573,102 @@ window.__pfFitFrame=fit;fit();addEventListener('resize',fit);addEventListener('o
 if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}
 addEventListener('message',function(e){if(e&&e.data&&e.data.type==='pf-fit-frame')fit()});
 setTimeout(fit,300);setTimeout(fit,1200)})();
+</script>
+
+<script>/* PF-LIVE-SCAN 31/12: offers Scan in the browser. getUserMedia is
+   blocked inside the Google Apps Script frame, so the page asks this
+   Launcher top page (pf-scan-request) and the LIVE camera opens here:
+   BarcodeDetector on Android Chrome, ZXing fallback (Safari). Reads
+   automatic the moment the SAP code (6 digits) is clear — no photo
+   step — and posts pf-scan-result back into the page frame. */
+(function(){
+  var stream=null,raf=0,controls=null,open=false;
+  function reply(code){
+    var fr=document.getElementById('pfFrame');
+    try{if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'pf-scan-result',code:code||''},'*');}catch(e){}
+  }
+  function stop(){
+    open=false;
+    if(raf)cancelAnimationFrame(raf);raf=0;
+    try{if(controls&&controls.stop)controls.stop();}catch(e){}controls=null;
+    if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
+    var w=document.getElementById('pfScanWrap');if(w)w.remove();
+  }
+  function finish(code){stop();reply(code);}
+  function accept(raw,msg){
+    var digits=String(raw||'').replace(/\D/g,'');
+    if(digits.length===6){finish(digits);return true;}
+    if(digits.length>6&&msg)msg.textContent='هذا باركود عبوة — وجّه الكاميرا إلى كود SAP (6 أرقام) على ملصق الرف.';
+    return false;
+  }
+  async function start(){
+    if(open)return;open=true;
+    var wrap=document.createElement('div');wrap.id='pfScanWrap';wrap.dir='rtl';
+    wrap.setAttribute('style','position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;box-sizing:border-box;font-family:system-ui,sans-serif');
+    wrap.innerHTML='<div id="pfScanMsg" style="color:#fff;font-size:19px;font-weight:700;text-align:center">وجّه الكاميرا إلى باركود الصنف…</div>'
+      +'<div style="color:#a5f3fc;font-size:14px;text-align:center">كود SAP ‏6 أرقام على ملصق الرف — القراءة automatic بلا تصوير</div>'
+      +'<video id="pfScanVideo" playsinline muted autoplay style="width:min(92vw,520px);max-height:58dvh;border:3px solid #34d399;border-radius:18px;object-fit:cover;background:#111"></video>'
+      +'<button type="button" id="pfScanClose" style="min-height:52px;padding:0 44px;border:0;border-radius:999px;background:#fff;color:#111;font-size:17px;font-weight:700;cursor:pointer">إغلاق</button>';
+    document.body.appendChild(wrap);
+    document.getElementById('pfScanClose').addEventListener('click',function(){finish('');});
+    var msg=document.getElementById('pfScanMsg'),v=document.getElementById('pfScanVideo');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      msg.textContent='الكاميرا غير متاحة في هذا المتصفح — اكتب كود SAP يدويًا.';
+      return;
+    }
+    try{
+      stream=await navigator.mediaDevices.getUserMedia(
+        {video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+    }catch(e){
+      msg.textContent=(e&&e.name==='NotAllowedError')
+        ?'إذن الكاميرا مرفوض — اسمح بالكاميرا من إعدادات المتصفح، أو اكتب الكود يدويًا.'
+        :'تعذر فتح الكاميرا — اكتب كود SAP يدويًا.';
+      return;
+    }
+    if(!open){stream.getTracks().forEach(function(t){t.stop();});stream=null;return;}
+    v.srcObject=stream;
+    try{await v.play();}catch(e){}
+    if('BarcodeDetector' in window){
+      try{
+        var det=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf']});
+        var tick=function(){
+          if(!open||!stream)return;
+          det.detect(v).then(function(codes){
+            for(var k=0;k<codes.length;k++)if(accept(codes[k].rawValue,msg))return;
+            raf=requestAnimationFrame(tick);
+          }).catch(function(){raf=requestAnimationFrame(tick);});
+        };
+        tick();return;
+      }catch(e){}
+    }
+    /* Safari / no BarcodeDetector: ZXing live decode of the same stream. */
+    try{
+      msg.textContent='جارٍ تجهيز قارئ الباركود…';
+      await new Promise(function(res,rej){
+        var sc=document.createElement('script');
+        sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+        sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+      });
+      if(!open)return;
+      var ZX=window.ZXing;
+      var hints=new Map();
+      hints.set(ZX.DecodeHintType.TRY_HARDER,true);
+      hints.set(ZX.DecodeHintType.POSSIBLE_FORMATS,[ZX.BarcodeFormat.EAN_13,ZX.BarcodeFormat.EAN_8,
+        ZX.BarcodeFormat.CODE_128,ZX.BarcodeFormat.CODE_39,ZX.BarcodeFormat.UPC_A,ZX.BarcodeFormat.UPC_E,
+        ZX.BarcodeFormat.ITF]);
+      var reader=new ZX.BrowserMultiFormatReader(hints,300);
+      msg.textContent='وجّه الكاميرا إلى باركود الصنف…';
+      controls=await reader.decodeFromStream(stream,v,function(result){
+        if(result)accept(result.getText(),msg);
+      });
+    }catch(e){
+      if(open)msg.textContent='تعذر تشغيل قارئ الباركود — اكتب كود SAP يدويًا.';
+    }
+  }
+  window.addEventListener('message',function(ev){
+    if(!/^https:\/\/(script\.google\.com|[a-z0-9-]+-script\.googleusercontent\.com|script\.googleusercontent\.com)$/.test(ev.origin||''))return;
+    if(ev.data&&ev.data.type==='pf-scan-request')start();
+  });
+})();
 </script>
 </body></html>
